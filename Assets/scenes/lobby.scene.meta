@@ -1,3 +1,8 @@
 {
-  "guid": "45af82e4-44ed-455b-af7f-3dbb269f9449"
+  "guid": "45af82e4-44ed-455b-af7f-3dbb269f9449",
+  "sceneCompileDirty": true,
+  "sceneCompileSettings": {
+    "AggregateCost": 32,
+    "MaxChunkSize": 2048
+  }
 }

@@ -6,20 +6,26 @@
       "Title": "Platformer Kit Colormap",
       "Type": "material",
       "Org": "local",
+      "OrgTitle": null,
       "Ident": "platformerkitcolormap",
       "Schema": 0,
       "IncludeSourceFiles": false,
       "Resources": null,
+      "PublishUsedAssetsOnly": false,
       "PackageReferences": null,
       "EditorReferences": [
         "duccsoft.forest_ground_tmat#60683"
       ],
       "Mounts": null,
       "IsStandaloneOnly": false,
+      "AI": {
+        "EnableMcpCommunication": true
+      },
       "Metadata": {
         "SingleAssetSource": "materials/platformer kit colormap.vmat",
         "ParentPackage": "straightgas.graveyard_gunners"
       }
-    }
+    },
+    "HammerAutoPackageReferences": null
   }
 }

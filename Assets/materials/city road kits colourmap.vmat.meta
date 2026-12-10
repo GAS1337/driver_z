@@ -6,20 +6,26 @@
       "Title": "City Road Kits Colourmap",
       "Type": "material",
       "Org": "local",
+      "OrgTitle": null,
       "Ident": "cityroadkitscolourmap",
       "Schema": 0,
       "IncludeSourceFiles": false,
       "Resources": null,
+      "PublishUsedAssetsOnly": false,
       "PackageReferences": null,
       "EditorReferences": [
         "duccsoft.forest_ground_tmat#60683"
       ],
       "Mounts": null,
       "IsStandaloneOnly": false,
+      "AI": {
+        "EnableMcpCommunication": true
+      },
       "Metadata": {
         "SingleAssetSource": "materials/city road kits colourmap.vmat",
         "ParentPackage": "straightgas.graveyard_gunners"
       }
-    }
+    },
+    "HammerAutoPackageReferences": null
   }
 }

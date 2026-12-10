@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 
 public sealed class WheelController : Component
 {
+	[Property] HealthSystem HealthSystem;
 	[Property] Rigidbody CarBody;
 	RotationControl RotationControl;
 
@@ -62,6 +63,15 @@ public sealed class WheelController : Component
 	protected override void OnFixedUpdate()
 	{
 		if ( Network.IsProxy ) { return; }
+		/*
+		if ( HealthSystem.CurrentHealth <= 0 )
+		{ 
+			//Log.Info( "HealthSystem: Car destroyed" ); 
+			Brake(); 
+			return; 
+		}*/
+
+
 		SetSpeedAndTorque( TargetSpinSpeed );
 		SteeringBoost = CarBody.Velocity.Length.Remap(0, 2000, 20, 0);
 

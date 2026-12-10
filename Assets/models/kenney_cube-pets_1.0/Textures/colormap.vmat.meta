@@ -6,20 +6,26 @@
       "Title": "Colormap",
       "Type": "material",
       "Org": "local",
+      "OrgTitle": null,
       "Ident": "colormap",
       "Schema": 0,
       "IncludeSourceFiles": false,
       "Resources": null,
+      "PublishUsedAssetsOnly": false,
       "PackageReferences": null,
       "EditorReferences": [
         "duccsoft.forest_ground_tmat#60683"
       ],
       "Mounts": null,
       "IsStandaloneOnly": false,
+      "AI": {
+        "EnableMcpCommunication": true
+      },
       "Metadata": {
         "SingleAssetSource": "models/kenney_cube-pets_1.0/textures/colormap.vmat",
         "ParentPackage": "straightgas.graveyard_gunners"
       }
-    }
+    },
+    "HammerAutoPackageReferences": null
   }
 }

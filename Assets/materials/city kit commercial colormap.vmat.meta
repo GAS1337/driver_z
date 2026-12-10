@@ -6,20 +6,26 @@
       "Title": "City Kit Commercial Colormap",
       "Type": "material",
       "Org": "local",
+      "OrgTitle": null,
       "Ident": "citykitcommercialcolormap",
       "Schema": 0,
       "IncludeSourceFiles": false,
       "Resources": null,
+      "PublishUsedAssetsOnly": false,
       "PackageReferences": null,
       "EditorReferences": [
         "duccsoft.forest_ground_tmat#60683"
       ],
       "Mounts": null,
       "IsStandaloneOnly": false,
+      "AI": {
+        "EnableMcpCommunication": true
+      },
       "Metadata": {
         "SingleAssetSource": "materials/city kit commercial colormap.vmat",
         "ParentPackage": "straightgas.graveyard_gunners"
       }
-    }
+    },
+    "HammerAutoPackageReferences": null
   }
 }

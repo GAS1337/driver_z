@@ -39,6 +39,12 @@
           "component_type": "WheelJoint"
         },
         "FullSpeedAdd": 1500,
+        "HealthSystem": {
+          "_type": "component",
+          "component_id": "4dc9a492-d691-4b50-903c-a2d1b2800a5c",
+          "go": "7e60c9af-5288-40f9-bedb-c6dcf35abd30",
+          "component_type": "HealthSystem"
+        },
         "JumpMax": 100000,
         "JumpPower": 0.5,
         "OnComponentDestroy": null,
@@ -86,6 +92,12 @@
           "component_id": "20c90ccc-1561-4869-8e82-0c44e6f0b4e8",
           "go": "d8365ba3-14ff-41e4-a06e-bfe09956c02f",
           "component_type": "WheelJoint"
+        },
+        "HealthSystem": {
+          "_type": "component",
+          "component_id": "4dc9a492-d691-4b50-903c-a2d1b2800a5c",
+          "go": "7e60c9af-5288-40f9-bedb-c6dcf35abd30",
+          "component_type": "HealthSystem"
         },
         "OnComponentDestroy": null,
         "OnComponentDisabled": null,
@@ -238,6 +250,12 @@
           "_type": "gameobject",
           "go": "003c4b3e-6884-43a6-afb4-bc92f479632d"
         },
+        "HealthSystem": {
+          "_type": "component",
+          "component_id": "4dc9a492-d691-4b50-903c-a2d1b2800a5c",
+          "go": "7e60c9af-5288-40f9-bedb-c6dcf35abd30",
+          "component_type": "HealthSystem"
+        },
         "Inaccuracy": 0.015,
         "LaserBeam": {
           "_type": "component",
@@ -274,6 +292,10 @@
         "OnComponentFixedUpdate": null,
         "OnComponentStart": null,
         "OnComponentUpdate": null,
+        "RevivalZone": {
+          "_type": "gameobject",
+          "go": "c2ff096f-2c41-44ec-83c8-ad8cc4d21c09"
+        },
         "Rocket": {
           "_type": "gameobject",
           "prefab": "prefabs/rocket.prefab"
@@ -369,7 +391,10 @@
             "RollingResistance": null,
             "Start": "0,7,0",
             "Static": false,
-            "Surface": "surfaces/myrubber.surface",
+            "Surface": {
+              "Id": "15b41070-e3da-449c-aa03-065bcbec846d",
+              "Path": "surfaces/myrubber.surface"
+            },
             "SurfaceVelocity": "0,0,0"
           }
         ],
@@ -468,7 +493,10 @@
                 "MaterialGroup": null,
                 "MaterialOverride": null,
                 "Materials": null,
-                "Model": "models/toy car kit/wheel-large.vmdl",
+                "Model": {
+                  "Id": "3dbc8c1f-0da1-4068-a61a-f79c5ff79af8",
+                  "Path": "models/toy car kit/wheel-large.vmdl"
+                },
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -531,7 +559,10 @@
                 "RollingResistance": null,
                 "Slices": 32,
                 "Static": false,
-                "Surface": "surfaces/myrubber.surface",
+                "Surface": {
+                  "Id": "15b41070-e3da-449c-aa03-065bcbec846d",
+                  "Path": "surfaces/myrubber.surface"
+                },
                 "SurfaceVelocity": "0,0,0",
                 "Type": "Cylinder"
               }
@@ -615,7 +646,10 @@
             "RollingResistance": null,
             "Start": "0,7,0",
             "Static": false,
-            "Surface": "surfaces/myrubber.surface",
+            "Surface": {
+              "Id": "15b41070-e3da-449c-aa03-065bcbec846d",
+              "Path": "surfaces/myrubber.surface"
+            },
             "SurfaceVelocity": "0,0,0"
           }
         ],
@@ -714,7 +748,10 @@
                 "MaterialGroup": null,
                 "MaterialOverride": null,
                 "Materials": null,
-                "Model": "models/toy car kit/wheel-large.vmdl",
+                "Model": {
+                  "Id": "3dbc8c1f-0da1-4068-a61a-f79c5ff79af8",
+                  "Path": "models/toy car kit/wheel-large.vmdl"
+                },
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -777,7 +814,10 @@
                 "RollingResistance": null,
                 "Slices": 32,
                 "Static": false,
-                "Surface": "surfaces/myrubber.surface",
+                "Surface": {
+                  "Id": "15b41070-e3da-449c-aa03-065bcbec846d",
+                  "Path": "surfaces/myrubber.surface"
+                },
                 "SurfaceVelocity": "0,0,0",
                 "Type": "Cylinder"
               }
@@ -861,7 +901,10 @@
             "RollingResistance": null,
             "Start": "0,7,0",
             "Static": false,
-            "Surface": "surfaces/myrubber.surface",
+            "Surface": {
+              "Id": "15b41070-e3da-449c-aa03-065bcbec846d",
+              "Path": "surfaces/myrubber.surface"
+            },
             "SurfaceVelocity": "0,0,0"
           }
         ],
@@ -960,7 +1003,10 @@
                 "MaterialGroup": null,
                 "MaterialOverride": null,
                 "Materials": null,
-                "Model": "models/toy car kit/wheel-large.vmdl",
+                "Model": {
+                  "Id": "3dbc8c1f-0da1-4068-a61a-f79c5ff79af8",
+                  "Path": "models/toy car kit/wheel-large.vmdl"
+                },
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -1023,7 +1069,10 @@
                 "RollingResistance": null,
                 "Slices": 32,
                 "Static": false,
-                "Surface": "surfaces/myrubber.surface",
+                "Surface": {
+                  "Id": "15b41070-e3da-449c-aa03-065bcbec846d",
+                  "Path": "surfaces/myrubber.surface"
+                },
                 "SurfaceVelocity": "0,0,0",
                 "Type": "Cylinder"
               }
@@ -1107,7 +1156,10 @@
             "RollingResistance": null,
             "Start": "0,7,0",
             "Static": false,
-            "Surface": "surfaces/myrubber.surface",
+            "Surface": {
+              "Id": "15b41070-e3da-449c-aa03-065bcbec846d",
+              "Path": "surfaces/myrubber.surface"
+            },
             "SurfaceVelocity": "0,0,0"
           }
         ],
@@ -1206,7 +1258,10 @@
                 "MaterialGroup": null,
                 "MaterialOverride": null,
                 "Materials": null,
-                "Model": "models/toy car kit/wheel-large.vmdl",
+                "Model": {
+                  "Id": "3dbc8c1f-0da1-4068-a61a-f79c5ff79af8",
+                  "Path": "models/toy car kit/wheel-large.vmdl"
+                },
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -1269,7 +1324,10 @@
                 "RollingResistance": null,
                 "Slices": 32,
                 "Static": false,
-                "Surface": "surfaces/myrubber.surface",
+                "Surface": {
+                  "Id": "15b41070-e3da-449c-aa03-065bcbec846d",
+                  "Path": "surfaces/myrubber.surface"
+                },
                 "SurfaceVelocity": "0,0,0",
                 "Type": "Cylinder"
               }
@@ -1317,7 +1375,10 @@
             "RollingResistance": null,
             "Scale": "126.0849,90.5301666,39.6579132",
             "Static": false,
-            "Surface": "surfaces/carbody.surface",
+            "Surface": {
+              "Id": "66e09ae2-d450-4fb1-91e1-d962a1a8cac6",
+              "Path": "surfaces/carbody.surface"
+            },
             "SurfaceVelocity": "0,0,0"
           },
           {
@@ -1411,7 +1472,10 @@
                 "MaterialGroup": null,
                 "MaterialOverride": null,
                 "Materials": null,
-                "Model": "models/toy car kit/vehicle-monster-truck.vmdl",
+                "Model": {
+                  "Id": "06fff803-f029-4163-838b-48265a4fc0c7",
+                  "Path": "models/toy car kit/vehicle-monster-truck.vmdl"
+                },
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -1532,7 +1596,10 @@
                     "CoverageAmount": 1,
                     "CoverageRange": 0.07,
                     "Decals": [
-                      "decals/car-vinyl.decal"
+                      {
+                        "Id": "ba396b0e-ad4d-4cf3-8f1b-b72b7a7fb048",
+                        "Path": "decals/car-vinyl.decal"
+                      }
                     ],
                     "Depth": 8,
                     "LifeTime": 0,
@@ -1583,7 +1650,10 @@
                     "CoverageAmount": 1,
                     "CoverageRange": 0.07,
                     "Decals": [
-                      "decals/car-vinyl.decal"
+                      {
+                        "Id": "ba396b0e-ad4d-4cf3-8f1b-b72b7a7fb048",
+                        "Path": "decals/car-vinyl.decal"
+                      }
                     ],
                     "Depth": 8,
                     "LifeTime": 0,
@@ -1634,11 +1704,15 @@
                 "BoneMergeTarget": null,
                 "CreateAttachments": false,
                 "CreateBoneObjects": true,
+                "DeformationMode": "Normal",
                 "LodOverride": null,
                 "MaterialGroup": null,
                 "MaterialOverride": null,
                 "Materials": null,
-                "Model": "models/carbody+hanginglanternwithbones.vmdl",
+                "Model": {
+                  "Id": "86461319-616c-4b30-a756-0c705e9c52fa",
+                  "Path": "models/carbody+hanginglanternwithbones.vmdl"
+                },
                 "Morphs": {},
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
@@ -1646,13 +1720,7 @@
                 "OnComponentFixedUpdate": null,
                 "OnComponentStart": null,
                 "OnComponentUpdate": null,
-                "Parameters": {
-                  "bools": {},
-                  "ints": {},
-                  "floats": {},
-                  "vectors": {},
-                  "rotations": {}
-                },
+                "Parameters": {},
                 "PlaybackRate": 1,
                 "RenderOptions": {
                   "GameLayer": true,
@@ -1816,7 +1884,10 @@
                   "Yaw": false,
                   "Roll": false
                 },
-                "Model": "models/carbody+hanginglanternwithbones.vmdl",
+                "Model": {
+                  "Id": "86461319-616c-4b30-a756-0c705e9c52fa",
+                  "Path": "models/carbody+hanginglanternwithbones.vmdl"
+                },
                 "MotionEnabled": true,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
@@ -1923,7 +1994,7 @@
             "Scale": "1,1,1",
             "Tags": "",
             "Enabled": true,
-            "NetworkMode": 2,
+            "NetworkMode": 1,
             "NetworkFlags": 0,
             "NetworkOrphaned": 0,
             "NetworkTransmit": true,
@@ -1955,9 +2026,15 @@
                     "CreateAttachments": false,
                     "LodOverride": null,
                     "MaterialGroup": null,
-                    "MaterialOverride": "materials/gun-shine.vmat",
+                    "MaterialOverride": {
+                      "Id": "dce38dbf-ad84-4d59-947b-055716e9bb8e",
+                      "Path": "materials/gun-shine.vmat"
+                    },
                     "Materials": null,
-                    "Model": "models/mutilatedm2browningv3.vmdl",
+                    "Model": {
+                      "Id": "05e55e8b-4d80-4021-964a-a634726270db",
+                      "Path": "models/mutilatedm2browningv3.vmdl"
+                    },
                     "OnComponentDestroy": null,
                     "OnComponentDisabled": null,
                     "OnComponentEnabled": null,
@@ -2008,7 +2085,10 @@
                         "InitialBurst": 0,
                         "Lighting": false,
                         "Looped": false,
-                        "Material": "materials/tracer.vmat",
+                        "Material": {
+                          "Id": "141e8a3c-af03-427b-b876-3190467065c8",
+                          "Path": "materials/tracer.vmat"
+                        },
                         "MaxBeams": 5,
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
@@ -2122,11 +2202,15 @@
                               "ConstantA": "1,0.5,0,1",
                               "ConstantB": "0.46512,0.23256,0,1"
                             },
+                            "InitialPitch": 0,
+                            "InitialRoll": 0,
+                            "InitialScale": 1,
                             "InitialVelocity": {
                               "X": -1,
                               "Y": 0,
                               "Z": 0
                             },
+                            "InitialYaw": 0,
                             "Lifetime": {
                               "Type": "Range",
                               "Evaluation": "Seed",
@@ -2192,6 +2276,7 @@
                                 }
                               ]
                             },
+                            "SequenceFitToLifetime": false,
                             "SequenceId": 0,
                             "SequenceSpeed": 1,
                             "SequenceTime": 1,
@@ -2656,7 +2741,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -2702,7 +2790,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -2748,7 +2839,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -2794,7 +2888,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -2840,7 +2937,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedaxehead.vmdl",
+                        "Model": {
+                          "Id": "9c992c31-05d6-4ddd-9025-f4ba8fc167d6",
+                          "Path": "models/myisolatedaxehead.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -2886,7 +2986,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -2932,7 +3035,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -2978,7 +3084,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3024,7 +3133,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3070,7 +3182,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3116,7 +3231,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3162,7 +3280,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3208,7 +3329,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/car kit/debris-bumper.vmdl",
+                        "Model": {
+                          "Id": "c2122b69-5656-4919-a5eb-d55e767edbd6",
+                          "Path": "models/car kit/debris-bumper.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3254,7 +3378,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3300,7 +3427,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedaxehead.vmdl",
+                        "Model": {
+                          "Id": "9c992c31-05d6-4ddd-9025-f4ba8fc167d6",
+                          "Path": "models/myisolatedaxehead.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3346,7 +3476,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/modular dungeon kit/template-wall-top.vmdl",
+                        "Model": {
+                          "Id": "212f4262-26cb-4f54-90d5-3c9122226daa",
+                          "Path": "models/modular dungeon kit/template-wall-top.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3392,7 +3525,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/car kit/debris-bumper.vmdl",
+                        "Model": {
+                          "Id": "c2122b69-5656-4919-a5eb-d55e767edbd6",
+                          "Path": "models/car kit/debris-bumper.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3438,7 +3574,10 @@
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": null,
-                        "Model": "models/myisolatedknifeblade.vmdl",
+                        "Model": {
+                          "Id": "039217c0-27cf-4c02-ae18-2ef7f2b5ed3b",
+                          "Path": "models/myisolatedknifeblade.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3488,7 +3627,10 @@
                             "0": "materials/shine.vmat"
                           }
                         },
-                        "Model": "models/3d road tiles kit/roadtile_001.vmdl",
+                        "Model": {
+                          "Id": "5b19fa94-aa83-4ffe-9038-12af34ca5f21",
+                          "Path": "models/3d road tiles kit/roadtile_001.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3538,7 +3680,10 @@
                             "0": "materials/shine.vmat"
                           }
                         },
-                        "Model": "models/3d road tiles kit/roadtile_001.vmdl",
+                        "Model": {
+                          "Id": "5b19fa94-aa83-4ffe-9038-12af34ca5f21",
+                          "Path": "models/3d road tiles kit/roadtile_001.vmdl"
+                        },
                         "OnComponentDestroy": null,
                         "OnComponentDisabled": null,
                         "OnComponentEnabled": null,
@@ -3714,7 +3859,10 @@
                     "MaterialGroup": null,
                     "MaterialOverride": null,
                     "Materials": null,
-                    "Model": "models/graveyard kit/lantern-glass.vmdl",
+                    "Model": {
+                      "Id": "e11f1c64-f202-4989-9ac0-ca210cf7da05",
+                      "Path": "models/graveyard kit/lantern-glass.vmdl"
+                    },
                     "OnComponentDestroy": null,
                     "OnComponentDisabled": null,
                     "OnComponentEnabled": null,
@@ -3804,7 +3952,10 @@
                     "MaterialGroup": null,
                     "MaterialOverride": null,
                     "Materials": null,
-                    "Model": "models/graveyard kit/lantern-glass.vmdl",
+                    "Model": {
+                      "Id": "e11f1c64-f202-4989-9ac0-ca210cf7da05",
+                      "Path": "models/graveyard kit/lantern-glass.vmdl"
+                    },
                     "OnComponentDestroy": null,
                     "OnComponentDisabled": null,
                     "OnComponentEnabled": null,
@@ -3894,7 +4045,10 @@
                     "MaterialGroup": null,
                     "MaterialOverride": null,
                     "Materials": null,
-                    "Model": "models/graveyard kit/lantern-glass.vmdl",
+                    "Model": {
+                      "Id": "e11f1c64-f202-4989-9ac0-ca210cf7da05",
+                      "Path": "models/graveyard kit/lantern-glass.vmdl"
+                    },
                     "OnComponentDestroy": null,
                     "OnComponentDisabled": null,
                     "OnComponentEnabled": null,
@@ -4004,11 +4158,15 @@
                   "ConstantA": "0.18317,0.18317,0.18317,1",
                   "ConstantB": "1,1,1,1"
                 },
+                "InitialPitch": 0,
+                "InitialRoll": 0,
+                "InitialScale": 1,
                 "InitialVelocity": {
                   "X": 0,
                   "Y": 0,
                   "Z": 0
                 },
+                "InitialYaw": 0,
                 "Lifetime": {
                   "Type": "Range",
                   "Evaluation": "Seed",
@@ -4040,6 +4198,7 @@
                   "Evaluation": "Seed",
                   "Constants": "20,30,0,0"
                 },
+                "SequenceFitToLifetime": false,
                 "SequenceId": 0,
                 "SequenceSpeed": 0.5,
                 "SequenceTime": 1,
@@ -4219,7 +4378,10 @@
                 "Repeat": false,
                 "ReverbEnabled": false,
                 "ReverbOverride": false,
-                "SoundEvent": "sounds/musik/nikossongv05.sound",
+                "SoundEvent": {
+                  "Id": "7c57c1da-b1ad-4f87-bf2e-eee4a1ddb7dc",
+                  "Path": "sounds/musik/nikossongv05.sound"
+                },
                 "SoundOverride": false,
                 "StopOnNew": false,
                 "TargetMixer": {
@@ -4286,7 +4448,10 @@
                     "Repeat": false,
                     "ReverbEnabled": false,
                     "ReverbOverride": false,
-                    "SoundEvent": "sounds/engineidle.sound",
+                    "SoundEvent": {
+                      "Id": "9fced476-c7d0-4eb8-9e92-bed9f0da08e5",
+                      "Path": "sounds/engineidle.sound"
+                    },
                     "SoundOverride": true,
                     "StopOnNew": false,
                     "TargetMixer": {
@@ -4354,7 +4519,10 @@
                     "Repeat": false,
                     "ReverbEnabled": false,
                     "ReverbOverride": false,
-                    "SoundEvent": "sounds/engine 2.sound",
+                    "SoundEvent": {
+                      "Id": "a5c6ec99-71b2-4b1e-a980-50a4ad908425",
+                      "Path": "sounds/engine 2.sound"
+                    },
                     "SoundOverride": true,
                     "StopOnNew": false,
                     "TargetMixer": {
@@ -4422,7 +4590,10 @@
                     "Repeat": false,
                     "ReverbEnabled": false,
                     "ReverbOverride": false,
-                    "SoundEvent": "sounds/reifen.sound",
+                    "SoundEvent": {
+                      "Id": "a8c1da7d-2c05-49c5-89bc-e2e544f58de3",
+                      "Path": "sounds/reifen.sound"
+                    },
                     "SoundOverride": true,
                     "StopOnNew": false,
                     "TargetMixer": {
@@ -4435,6 +4606,101 @@
                 "Children": []
               }
             ]
+          },
+          {
+            "__guid": "c2ff096f-2c41-44ec-83c8-ad8cc4d21c09",
+            "__version": 2,
+            "Flags": 0,
+            "Name": "ReviveSphere",
+            "Position": "0,0,0",
+            "Rotation": "0,0,0,1",
+            "Scale": "25,25,25",
+            "Tags": "",
+            "Enabled": false,
+            "NetworkMode": 1,
+            "NetworkFlags": 0,
+            "NetworkOrphaned": 0,
+            "NetworkTransmit": true,
+            "OwnerTransfer": 1,
+            "Components": [
+              {
+                "__type": "Sandbox.ModelRenderer",
+                "__guid": "bc63fcde-4518-4bef-a54b-00a5d10dfd7f",
+                "__enabled": true,
+                "Flags": 0,
+                "BodyGroups": 18446744073709551615,
+                "CreateAttachments": false,
+                "LodOverride": null,
+                "MaterialGroup": null,
+                "MaterialOverride": null,
+                "Materials": {
+                  "indexed": {
+                    "0": "materials/dev/primary_white_trans.vmat"
+                  }
+                },
+                "Model": "models/dev/sphere.vmdl",
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "RenderOptions": {
+                  "GameLayer": true,
+                  "OverlayLayer": false,
+                  "BloomLayer": false,
+                  "AfterUILayer": false
+                },
+                "RenderType": "On",
+                "Tint": "0,0.88333,1,0.08"
+              },
+              {
+                "__type": "Sandbox.SphereCollider",
+                "__guid": "d13711e6-4f16-434d-96a1-8a8e9d7c950a",
+                "__enabled": true,
+                "Flags": 0,
+                "Center": "0,0,0",
+                "ColliderFlags": 0,
+                "Elasticity": null,
+                "Friction": null,
+                "IsTrigger": true,
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "OnObjectTriggerEnter": null,
+                "OnObjectTriggerExit": null,
+                "OnTriggerEnter": null,
+                "OnTriggerExit": null,
+                "Radius": 32,
+                "RollingResistance": null,
+                "Static": false,
+                "Surface": null,
+                "SurfaceVelocity": "0,0,0"
+              },
+              {
+                "__type": "RevivalZone",
+                "__guid": "506f4112-bd92-4cb4-96a3-b55401a080de",
+                "__enabled": true,
+                "Flags": 0,
+                "HealthSystem": {
+                  "_type": "component",
+                  "component_id": "4dc9a492-d691-4b50-903c-a2d1b2800a5c",
+                  "go": "7e60c9af-5288-40f9-bedb-c6dcf35abd30",
+                  "component_type": "HealthSystem"
+                },
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "ReviveTime": 5
+              }
+            ],
+            "Children": []
           }
         ]
       },
@@ -4531,7 +4797,10 @@
             "CoverageAmount": 1,
             "CoverageRange": 0.07,
             "Decals": [
-              "decals/circle.decal"
+              {
+                "Id": "e954957a-1969-4fcd-beb7-506c3303f62b",
+                "Path": "decals/circle.decal"
+              }
             ],
             "Depth": 8,
             "LifeTime": 0,
@@ -4561,6 +4830,7 @@
     ],
     "__properties": {
       "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
       "TimeScale": 1,
       "WantsSystemScene": true,
       "Metadata": {},

@@ -35,6 +35,7 @@ public sealed class LobbyManager : Component, Component.INetworkListener
 	[Property] public GameObject Screen { get; set; }
 
 	[Sync] public NetDictionary<SteamId, GameObject> ConnectedPlayers { get; set; } = new();
+	[Sync] public int DeadPlayerCount { get; set; } = 0;
 
 	Network.LobbyConfig lobbyConfig = new();
 

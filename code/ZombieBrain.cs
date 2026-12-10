@@ -72,7 +72,6 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 
 		CurrentState = ZombieState.Wander;
 		Agent.MoveTo( Body.WorldPosition );
-		ClosestPlayer = Scene.FindAllWithTag("carbody").First<GameObject>();
 
 		originalScale = WorldScale;
 		RangeOffset = random.Int( -500, 500 );
@@ -122,6 +121,8 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 
 			}
 		}
+
+		if (!ClosestPlayer.IsValid()) return;
 
 		// DebugOverlay.Sphere( new Sphere( Body.WorldPosition, SlamRadius ), Color.Orange );
 		DistanceToPlayer = (ClosestPlayer.WorldPosition - WorldPosition).Length;

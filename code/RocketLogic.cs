@@ -20,7 +20,7 @@ public sealed class RocketLogic : Component, Component.ITriggerListener
 	public void OnTriggerEnter( Collider other )
 	{
 		// Wenn Player disable model und body
-		if ( other.GameObject.Tags.Has( "player" ) || other.GameObject.Tags.Has( "nograss" ) ) { return; }
+		if ( other.GameObject.Tags.Has( "player" ) || other.GameObject.Tags.Has( "nograss" ) || other.GameObject.Tags.Has( "achievement" ) ) { return; }
 
 		var ExplosionTrace = Scene.Trace.Sphere( 600, GameObject.WorldPosition, GameObject.WorldPosition )
 			.IgnoreGameObjectHierarchy( this.GameObject )
@@ -102,7 +102,10 @@ public sealed class RocketLogic : Component, Component.ITriggerListener
 		
 		foreach ( GameObject go in GameObject.Children ) 
 		{ 
-			go.Enabled = false;
+			if ( go.IsValid() ) 
+			{
+				go.Enabled = false;
+			}
 		}
 		foreach ( CapsuleCollider collider in GameObject.GetComponents<CapsuleCollider>() )
 		{

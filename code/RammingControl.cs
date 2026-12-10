@@ -7,11 +7,12 @@ public sealed class RammingControl : Component, Component.ITriggerListener
 
 	public void OnTriggerEnter( GameObject other )
 	{
+		if ( IsProxy ) return;
 		if ( !other.Tags.Has( "enemy" ) ) return;
 		if (CarBody.Velocity.Length < 800) return;
 		Log.Info( $"Rammed {other.Name}" );
 
-		other.Network.TakeOwnership();
+		other.Network.AssignOwnership( CarBody.Network.Owner );
 
 		// Stagger and Knock Zombie
 		if ( other.GetComponent<ZombieBrain>() != null )
@@ -29,7 +30,7 @@ public sealed class RammingControl : Component, Component.ITriggerListener
 		// Damage MonsterSpawner
 		if ( other.GetComponent<MonsterSpawner>() != null ) other.GetComponent<HealthSystem>().Damage( CarBody.Velocity.Length.Remap(0, 4000, 0, 5000) );
 
-		Sound.Play( "sounds/bullet-impact-flesh.sound", WorldPosition);
+		// Sound.Play( "sounds/bullet-impact-flesh.sound", WorldPosition);
 		if ( other.Tags.Has( "cow" ) ) 
 		{ 
 			SoundHandle screamHandle = Sound.Play( other.GetComponent<KuhBall>().DamageSound, other.WorldPosition );

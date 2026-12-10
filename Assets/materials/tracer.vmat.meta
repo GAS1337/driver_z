@@ -6,20 +6,26 @@
       "Title": "Tracer",
       "Type": "material",
       "Org": "local",
+      "OrgTitle": null,
       "Ident": "tracer",
       "Schema": 0,
       "IncludeSourceFiles": false,
       "Resources": null,
+      "PublishUsedAssetsOnly": false,
       "PackageReferences": null,
       "EditorReferences": [
         "duccsoft.forest_ground_tmat#60683"
       ],
       "Mounts": null,
       "IsStandaloneOnly": false,
+      "AI": {
+        "EnableMcpCommunication": true
+      },
       "Metadata": {
         "SingleAssetSource": "materials/tracer.vmat",
         "ParentPackage": "straightgas.graveyard_gunners"
       }
-    }
+    },
+    "HammerAutoPackageReferences": null
   }
 }

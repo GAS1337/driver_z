@@ -2,14 +2,19 @@
   "Title": "Graveyard Gunners",
   "Type": "game",
   "Org": "straightgas",
+  "OrgTitle": null,
   "Ident": "graveyard_gunners",
   "Schema": 1,
   "IncludeSourceFiles": false,
   "Resources": "sprites/*.svg\nsprites/font/*.otf\nsprites/*.png",
+  "PublishUsedAssetsOnly": false,
   "PackageReferences": [],
   "EditorReferences": null,
   "Mounts": null,
   "IsStandaloneOnly": false,
+  "AI": {
+    "EnableMcpCommunication": true
+  },
   "Metadata": {
     "MaxPlayers": 64,
     "MinPlayers": 1,

@@ -15,8 +15,11 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 {
 	SceneLoader SceneLoader;
 	HighscoreManager HighscoreManager;
+	LobbyManager LobbyManager;
 
+	[Property] HealthSystem HealthSystem;
 	[Property] Rigidbody CarBody;
+	[Property] GameObject RevivalZone;
 	[Property] GameObject Turret;
 	[Property] GameObject Muzzle;
 	[Property] CameraComponent MainCamera;
@@ -47,7 +50,6 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 	public bool IsHitmarkerActive = false;
 	public bool HasShot = false;
 
-
 	GameObject newBulletHole;
 	GameObject newBulletSpark;
 	GameObject newBulletSparkEnemy;
@@ -63,17 +65,25 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 
 	void IHealthEvent.OnDeath()
 	{
-		Log.Info( "PLAYER DIED" );
+		Log.Info( $"PLAYER {GameObject.Network.Owner.DisplayName} DIED" );
 		Sound.Play( "sounds/player-dead-8bit.sound", CarBody.WorldPosition );
+		LobbyManager.DeadPlayerCount++;
 
-		HighscoreManager.WriteToLeaderboard();
 		// HighscoreManager.ResetScore();
 
-		DeathVignette();
+		if ( LobbyManager.DeadPlayerCount >= LobbyManager.ConnectedPlayers.Count )
+		{
+			DeathVignette();
+			HighscoreManager.WriteToLeaderboard();
+			SceneLoader.SceneLoadOptions.SetScene( SceneLoader.LobbyScene );
+			SceneLoader.StartCountdown( 0, 5 );
+		}
+		else 
+		{ 
+			CarBody.Velocity = Vector3.Zero;
+			RevivalZone.Enabled = true;
+		}
 
-		Scene.TimeScale = 0.3f;
-		SceneLoader.SceneLoadOptions.SetScene( SceneLoader.LobbyScene );
-		SceneLoader.StartCountdown( 0, 5 );
 	}
 
 	void ILeaderboardEvent.OnGlobalHit()
@@ -96,6 +106,11 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 
 		SceneLoader = Scene.Get<SceneLoader>();
 		HighscoreManager = Scene.Get<HighscoreManager>();
+		LobbyManager = Scene.Get<LobbyManager>();
+		if ( !SceneLoader.IsValid() ) Log.Info( "SceneLoader not found" );
+		if ( !HighscoreManager.IsValid() ) Log.Info( "HighscoreManager not found" );
+		if ( !LobbyManager.IsValid() ) Log.Info( "LobbyManager not found" );
+
 
 		originalGunScale = Turret.WorldScale;
 		MuzzleFlashSprite.Enabled = false;
@@ -105,7 +120,7 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 
 	protected override void OnUpdate()
 	{
-		if ( Network.IsProxy ) { return; }
+		if ( Network.IsProxy ) { return; } // Move Laser
 
 		// Wo man hinaimed
 
@@ -115,6 +130,14 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 			.IgnoreGameObjectHierarchy( GameObject )
 			.Run();
 		// DebugOverlay.Trace( SightlineTrace );
+
+		// Crosshair.WorldPosition = MainCamera.WorldPosition + MainCamera.WorldRotation.Forward * aimRange / 10;
+		LaserBeam.TargetPosition = SightlineTrace.EndPosition;
+
+		// Turret Yaw mit Camera Yaw mitdrehen
+		Turret.WorldRotation = Rotation.LookAt( MainCamera.WorldRotation.Backward, CarBody.WorldRotation.Up );
+
+		// if ( HealthSystem.CurrentHealth <= 0 ) { return; }
 
 		if ( SightlineTrace.Hit && SightlineTrace.GameObject.Tags.Has("enemy") && !SightlineTrace.GameObject.Tags.Has("dead"))
 		{
@@ -132,12 +155,6 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 		{
 			IsHitmarkerActive = false;
 		}
-
-		// Crosshair.WorldPosition = MainCamera.WorldPosition + MainCamera.WorldRotation.Forward * aimRange / 10;
-		LaserBeam.TargetPosition = SightlineTrace.EndPosition;
-
-		// Turret Yaw mit Camera Yaw mitdrehen
-		Turret.WorldRotation = Rotation.LookAt( MainCamera.WorldRotation.Backward, CarBody.WorldRotation.Up );
 
 		if ( Input.Down( "attack1" ) && NextShot )
 		{
@@ -245,18 +262,6 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 			// Rocket
 			LaunchRocket();
 		}
-
-		if ( overlay.IsOpen )
-		{
-			Scene.TimeScale = 0;
-			Mixer.Master.Volume = 0f;
-		}
-		else if ( GetComponent<HealthSystem>().CurrentHealth > 0 && Scene.TimeScale == 0 ) 
-		{ 
-			Scene.TimeScale = 1;
-			Mixer.Master.Volume = 1.0f;
-		}
-
 	}
 
 	async Task FlashMuzzleSprite(float time)

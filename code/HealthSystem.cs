@@ -40,7 +40,7 @@ public sealed class HealthSystem : Component, HealthSystem.IHealthEvent
 				_newDrop.NetworkSpawn();
 			}
 			// Log.Info( "Enemy " + GameObject.Name + " died." );
-			NetworkDestroy();
+			// NetworkDestroy();
 		}
 	}
 
@@ -67,11 +67,11 @@ public sealed class HealthSystem : Component, HealthSystem.IHealthEvent
 
 	public void Damage( float amount, bool enableSound = true )
 	{
-		if ( CurrentHealth <= 0 ) return;
+		if ( CurrentHealth <= 0 && amount > 0 ) return;
 
 		CurrentHealth = (CurrentHealth - amount).Clamp( 0, SetHealth );
 
-		ApplyDamageTint();
+		if ( amount > 0 ) ApplyDamageTint();
 		// PauseGameFor( 1 );
 
 		if ( HealthbarRenderer != null )
@@ -87,12 +87,12 @@ public sealed class HealthSystem : Component, HealthSystem.IHealthEvent
 			// Log.Info( "Killed " + GameObject.Name );
 			if ( GameObject.Tags.Has( "enemy" ) ) HighscoreManager.IncreaseScore( SetPoints );
 			IHealthEvent.PostToGameObject( this.GameObject, x => x.OnDeath() );
-		}
+		}/*
 		if ( GameObject.Tags.Has( "player" ) && enableSound == true )
 		{
 			Sound.Play( "sounds/metal-hit-cartoon.sound", Scene.FindAllWithTag( "carbody" ).First<GameObject>().WorldPosition );
 			OrbitalCameraController.ShakeCamera( Game.Random.Float( 0.08f, 0.12f ) );
-		}
+		}*/
 	}
 
 	[Button]
@@ -133,7 +133,15 @@ public sealed class HealthSystem : Component, HealthSystem.IHealthEvent
 	[Rpc.Broadcast]
 	void NetworkDestroy()
 	{
-		GameObject.Destroy();
+		if (IsProxy) return;
+		if (GameObject.GetComponents<VampireBrain>() != null || GameObject.GetComponents<GhostBrain>() != null)
+		{
+			GameObject.Parent.Destroy();
+		}
+		else
+		{
+			GameObject.Destroy();
+		}
 	}
 
 	async Task PauseGameFor(int milliseconds) 
