@@ -46,8 +46,8 @@ public sealed class Ammokit : Component, Component.ITriggerListener
 		if ( id > 1 ) return;
 		Log.Info( $"Collided with {other.Name}" );
 		other.GetComponentInParent<GunControl>().CurrentRockets += RocketAmount;
-		Sound.Play( "sounds/medikitsound.sound", WorldPosition );
-		other.Network.TakeOwnership();
+		Sound.Play( "sounds/medikitsound.sound", WorldPosition ); 
+		GameObject.Parent.Network.TakeOwnership();
 		GameObject.Parent.Destroy();
 	}
 }

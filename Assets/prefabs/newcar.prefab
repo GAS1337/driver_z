@@ -343,6 +343,7 @@
             "Gravity": true,
             "GravityScale": 1.5,
             "ImpactDamage": 0,
+            "InertiaScale": 1,
             "LinearDamping": 0.5,
             "Locking": {
               "X": false,
@@ -489,6 +490,7 @@
                 "Flags": 0,
                 "BodyGroups": 18446744073709551615,
                 "CreateAttachments": false,
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "MaterialGroup": null,
                 "MaterialOverride": null,
@@ -598,6 +600,7 @@
             "Gravity": true,
             "GravityScale": 1.5,
             "ImpactDamage": 0,
+            "InertiaScale": 1,
             "LinearDamping": 0.5,
             "Locking": {
               "X": false,
@@ -744,6 +747,7 @@
                 "Flags": 0,
                 "BodyGroups": 18446744073709551615,
                 "CreateAttachments": false,
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "MaterialGroup": null,
                 "MaterialOverride": null,
@@ -853,6 +857,7 @@
             "Gravity": true,
             "GravityScale": 1.5,
             "ImpactDamage": 0,
+            "InertiaScale": 1,
             "LinearDamping": 0.5,
             "Locking": {
               "X": false,
@@ -999,6 +1004,7 @@
                 "Flags": 0,
                 "BodyGroups": 18446744073709551615,
                 "CreateAttachments": false,
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "MaterialGroup": null,
                 "MaterialOverride": null,
@@ -1108,6 +1114,7 @@
             "Gravity": true,
             "GravityScale": 1.5,
             "ImpactDamage": 0,
+            "InertiaScale": 1,
             "LinearDamping": 0.5,
             "Locking": {
               "X": false,
@@ -1254,6 +1261,7 @@
                 "Flags": 0,
                 "BodyGroups": 18446744073709551615,
                 "CreateAttachments": false,
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "MaterialGroup": null,
                 "MaterialOverride": null,
@@ -1392,6 +1400,7 @@
             "Gravity": true,
             "GravityScale": 1.5,
             "ImpactDamage": 0,
+            "InertiaScale": 1,
             "LinearDamping": 0.5,
             "Locking": {
               "X": false,
@@ -1468,6 +1477,7 @@
                 "Flags": 0,
                 "BodyGroups": 18446744073709551615,
                 "CreateAttachments": false,
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "MaterialGroup": null,
                 "MaterialOverride": null,
@@ -1594,6 +1604,7 @@
                     "ColorMix": 1,
                     "ColorTint": "0.83721,0.83721,0.83721,1",
                     "CoverageAmount": 1,
+                    "CoverageFadeIn": 0,
                     "CoverageRange": 0.07,
                     "Decals": [
                       {
@@ -1648,6 +1659,7 @@
                     "ColorMix": 1,
                     "ColorTint": "0.72558,0.02362,0.02362,1",
                     "CoverageAmount": 1,
+                    "CoverageFadeIn": 0,
                     "CoverageRange": 0.07,
                     "Decals": [
                       {
@@ -1699,13 +1711,19 @@
                 "__guid": "a2750123-67ea-43d5-9ee1-6c3f74769585",
                 "__enabled": true,
                 "Flags": 0,
+                "Animation": {
+                  "Graph": null,
+                  "Parameters": {}
+                },
                 "AnimationGraph": null,
                 "BodyGroups": 18446744073709551615,
                 "BoneMergeTarget": null,
                 "CreateAttachments": false,
                 "CreateBoneObjects": true,
                 "DeformationMode": "Normal",
+                "LightmapOffset": null,
                 "LodOverride": null,
+                "LowDetailAnimation": false,
                 "MaterialGroup": null,
                 "MaterialOverride": null,
                 "Materials": null,
@@ -1876,6 +1894,7 @@
                     }
                   }
                 ],
+                "LocalParts": false,
                 "Locking": {
                   "X": false,
                   "Y": false,
@@ -2024,6 +2043,7 @@
                     "Flags": 0,
                     "BodyGroups": 18446744073709551615,
                     "CreateAttachments": false,
+                    "LightmapOffset": null,
                     "LodOverride": null,
                     "MaterialGroup": null,
                     "MaterialOverride": {
@@ -2167,6 +2187,11 @@
                                 }
                               ]
                             },
+                            "AngularVelocity": {
+                              "X": 0,
+                              "Y": 0,
+                              "Z": 0
+                            },
                             "ApplyAlpha": false,
                             "ApplyColor": true,
                             "ApplyRotation": false,
@@ -2307,6 +2332,7 @@
                             "__version": 2,
                             "Additive": false,
                             "Alignment": "LookAtCamera",
+                            "ApparentSizeFade": "0 0",
                             "BlurAmount": 0.5,
                             "BlurOpacity": 0.91,
                             "BlurSpacing": 0.73,
@@ -2318,6 +2344,7 @@
                             "LeadingTrail": true,
                             "Lighting": false,
                             "MotionBlur": false,
+                            "NormalTexture": null,
                             "OnComponentDestroy": null,
                             "OnComponentDisabled": null,
                             "OnComponentEnabled": null,
@@ -2326,6 +2353,8 @@
                             "OnComponentUpdate": null,
                             "Opaque": true,
                             "PlaybackSpeed": 1,
+                            "Refraction": false,
+                            "RefractionStrength": 8,
                             "RenderOptions": {
                               "GameLayer": true,
                               "OverlayLayer": false,
@@ -2350,7 +2379,10 @@
                                     "LoopEnd": -1,
                                     "Frames": [
                                       {
-                                        "Texture": "textures/shapes/splotch1.vtex",
+                                        "Texture": {
+                                          "Id": "33b4559e-f2d1-477a-8332-4acc5bffb04d",
+                                          "Path": "textures/shapes/splotch1.vtex"
+                                        },
                                         "BroadcastMessages": []
                                       }
                                     ]
@@ -2361,7 +2393,11 @@
                               "compiled": null
                             },
                             "StartingAnimationName": "Default",
-                            "TextureFilter": "Bilinear"
+                            "StretchFadeIn": 0,
+                            "StretchLengthLimits": "0,2000",
+                            "StretchTime": 0.1,
+                            "TextureFilter": "Bilinear",
+                            "VelocityStretch": false
                           },
                           {
                             "__type": "Sandbox.ParticleSphereEmitter",
@@ -2373,7 +2409,10 @@
                             "DestroyOnEnd": false,
                             "DistanceBias": "1,1,1",
                             "Duration": 0,
+                            "LocalDirection": false,
                             "Loop": false,
+                            "MinimumRadius": 0,
+                            "NormalizeBias": false,
                             "OnComponentDestroy": null,
                             "OnComponentDisabled": null,
                             "OnComponentEnabled": null,
@@ -2382,6 +2421,7 @@
                             "OnComponentUpdate": null,
                             "OnEdge": false,
                             "OneSidedAxes": "None",
+                            "RadialVelocity": 0,
                             "Radius": 1,
                             "Rate": 0,
                             "RateOverDistance": 0,
@@ -2424,6 +2464,7 @@
                             "FogStrength": 1,
                             "IsSorted": false,
                             "Lighting": false,
+                            "NormalTexture": null,
                             "OnAnimationEnd": null,
                             "OnAnimationStart": null,
                             "OnBroadcastMessage": null,
@@ -2436,6 +2477,8 @@
                             "Opaque": false,
                             "OverlayColor": "1,1,1,0",
                             "PlaybackSpeed": 1,
+                            "Refraction": false,
+                            "RefractionStrength": 8,
                             "RenderOptions": {
                               "GameLayer": true,
                               "OverlayLayer": false,
@@ -2737,6 +2780,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -2786,6 +2830,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -2835,6 +2880,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -2884,6 +2930,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -2933,6 +2980,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -2982,6 +3030,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3031,6 +3080,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3080,6 +3130,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3129,6 +3180,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3178,6 +3230,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3227,6 +3280,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3276,6 +3330,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3325,6 +3380,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3374,6 +3430,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3423,6 +3480,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3472,6 +3530,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3521,6 +3580,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3570,6 +3630,7 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
@@ -3619,12 +3680,16 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": {
                           "indexed": {
-                            "0": "materials/shine.vmat"
+                            "0": {
+                              "Id": "6ccaf6d5-41b0-4925-b8d6-d401fbe59379",
+                              "Path": "materials/shine.vmat"
+                            }
                           }
                         },
                         "Model": {
@@ -3672,12 +3737,16 @@
                         "Flags": 0,
                         "BodyGroups": 18446744073709551615,
                         "CreateAttachments": false,
+                        "LightmapOffset": null,
                         "LodOverride": null,
                         "MaterialGroup": null,
                         "MaterialOverride": null,
                         "Materials": {
                           "indexed": {
-                            "0": "materials/shine.vmat"
+                            "0": {
+                              "Id": "6ccaf6d5-41b0-4925-b8d6-d401fbe59379",
+                              "Path": "materials/shine.vmat"
+                            }
                           }
                         },
                         "Model": {
@@ -3740,6 +3809,7 @@
                 "FogStrength": 0.2,
                 "IsSorted": false,
                 "Lighting": false,
+                "NormalTexture": null,
                 "OnAnimationEnd": null,
                 "OnAnimationStart": null,
                 "OnBroadcastMessage": null,
@@ -3752,6 +3822,8 @@
                 "Opaque": false,
                 "OverlayColor": "1,1,1,1",
                 "PlaybackSpeed": 1,
+                "Refraction": false,
+                "RefractionStrength": 8,
                 "RenderOptions": {
                   "GameLayer": false,
                   "OverlayLayer": true,
@@ -3811,14 +3883,56 @@
                 "__guid": "b8b1bdca-f16f-4ac3-aaac-c08cb1cb3d5d",
                 "__enabled": true,
                 "Flags": 0,
+                "__version": 1,
+                "AnimationCurve": [
+                  {
+                    "x": 0,
+                    "y": 0,
+                    "in": 0,
+                    "out": 0,
+                    "mode": "Mirrored"
+                  },
+                  {
+                    "x": 0.5,
+                    "y": 1,
+                    "in": 0,
+                    "out": 0,
+                    "mode": "Mirrored"
+                  },
+                  {
+                    "x": 1,
+                    "y": 0,
+                    "in": 0,
+                    "out": 0,
+                    "mode": "Mirrored"
+                  }
+                ],
+                "AnimationDuration": 2,
+                "AnimationEnabled": false,
+                "AnimationGradient": {
+                  "blend": "Linear",
+                  "color": [
+                    {
+                      "t": 0.5,
+                      "c": "1,1,1,1"
+                    }
+                  ],
+                  "alpha": []
+                },
+                "AnimationPattern": "Flicker",
+                "AnimationSpeed": 1,
+                "AnimationTimeOffset": 0,
                 "Attenuation": 0.5,
+                "BakeLightIndex": -1,
                 "ConeInner": 5,
                 "ConeOuter": 38,
                 "Contribution": "Diffuse, Specular, Transmissive",
                 "Cookie": null,
                 "FogMode": "Enabled",
                 "FogStrength": 1,
+                "Intensity": 1,
                 "LightColor": "200,177.3953,49.30233,1",
+                "MixedShadows": false,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -3828,7 +3942,8 @@
                 "Radius": 5000,
                 "ShadowBias": 0.0005,
                 "ShadowHardness": 0,
-                "Shadows": true
+                "Shadows": true,
+                "Temperature": 6500
               }
             ],
             "Children": [
@@ -3855,6 +3970,7 @@
                     "Flags": 0,
                     "BodyGroups": 18446744073709551615,
                     "CreateAttachments": false,
+                    "LightmapOffset": null,
                     "LodOverride": null,
                     "MaterialGroup": null,
                     "MaterialOverride": null,
@@ -3904,14 +4020,56 @@
                 "__guid": "70fcb6ea-607e-4f08-b361-918478dc2f77",
                 "__enabled": true,
                 "Flags": 0,
+                "__version": 1,
+                "AnimationCurve": [
+                  {
+                    "x": 0,
+                    "y": 0,
+                    "in": 0,
+                    "out": 0,
+                    "mode": "Mirrored"
+                  },
+                  {
+                    "x": 0.5,
+                    "y": 1,
+                    "in": 0,
+                    "out": 0,
+                    "mode": "Mirrored"
+                  },
+                  {
+                    "x": 1,
+                    "y": 0,
+                    "in": 0,
+                    "out": 0,
+                    "mode": "Mirrored"
+                  }
+                ],
+                "AnimationDuration": 2,
+                "AnimationEnabled": false,
+                "AnimationGradient": {
+                  "blend": "Linear",
+                  "color": [
+                    {
+                      "t": 0.5,
+                      "c": "1,1,1,1"
+                    }
+                  ],
+                  "alpha": []
+                },
+                "AnimationPattern": "Flicker",
+                "AnimationSpeed": 1,
+                "AnimationTimeOffset": 0,
                 "Attenuation": 0.5,
+                "BakeLightIndex": -1,
                 "ConeInner": 5,
                 "ConeOuter": 38,
                 "Contribution": "Diffuse, Specular, Transmissive",
                 "Cookie": null,
                 "FogMode": "Enabled",
                 "FogStrength": 1,
+                "Intensity": 1,
                 "LightColor": "200,177.3953,49.30233,1",
+                "MixedShadows": false,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -3921,7 +4079,8 @@
                 "Radius": 5000,
                 "ShadowBias": 0.0005,
                 "ShadowHardness": 0,
-                "Shadows": true
+                "Shadows": true,
+                "Temperature": 6500
               }
             ],
             "Children": [
@@ -3948,6 +4107,7 @@
                     "Flags": 0,
                     "BodyGroups": 18446744073709551615,
                     "CreateAttachments": false,
+                    "LightmapOffset": null,
                     "LodOverride": null,
                     "MaterialGroup": null,
                     "MaterialOverride": null,
@@ -3997,14 +4157,56 @@
                 "__guid": "8324b2c0-5e14-459c-99a5-ede4eb5e42d8",
                 "__enabled": true,
                 "Flags": 0,
+                "__version": 1,
+                "AnimationCurve": [
+                  {
+                    "x": 0,
+                    "y": 0,
+                    "in": 0,
+                    "out": 0,
+                    "mode": "Mirrored"
+                  },
+                  {
+                    "x": 0.5,
+                    "y": 1,
+                    "in": 0,
+                    "out": 0,
+                    "mode": "Mirrored"
+                  },
+                  {
+                    "x": 1,
+                    "y": 0,
+                    "in": 0,
+                    "out": 0,
+                    "mode": "Mirrored"
+                  }
+                ],
+                "AnimationDuration": 2,
+                "AnimationEnabled": false,
+                "AnimationGradient": {
+                  "blend": "Linear",
+                  "color": [
+                    {
+                      "t": 0.5,
+                      "c": "1,1,1,1"
+                    }
+                  ],
+                  "alpha": []
+                },
+                "AnimationPattern": "Flicker",
+                "AnimationSpeed": 1,
+                "AnimationTimeOffset": 0,
                 "Attenuation": 0.5,
+                "BakeLightIndex": -1,
                 "ConeInner": 5,
                 "ConeOuter": 45,
                 "Contribution": "Diffuse, Specular, Transmissive",
                 "Cookie": null,
                 "FogMode": "Enabled",
                 "FogStrength": 1,
+                "Intensity": 1,
                 "LightColor": "300,85.25578,73.95348,1",
+                "MixedShadows": false,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -4014,7 +4216,8 @@
                 "Radius": 1000,
                 "ShadowBias": 0.0005,
                 "ShadowHardness": 0,
-                "Shadows": true
+                "Shadows": true,
+                "Temperature": 6500
               }
             ],
             "Children": [
@@ -4041,6 +4244,7 @@
                     "Flags": 0,
                     "BodyGroups": 18446744073709551615,
                     "CreateAttachments": false,
+                    "LightmapOffset": null,
                     "LodOverride": null,
                     "MaterialGroup": null,
                     "MaterialOverride": null,
@@ -4122,6 +4326,11 @@
                       "mode": "Mirrored"
                     }
                   ]
+                },
+                "AngularVelocity": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
                 },
                 "ApplyAlpha": true,
                 "ApplyColor": true,
@@ -4229,6 +4438,7 @@
                 "__version": 2,
                 "Additive": false,
                 "Alignment": "LookAtCamera",
+                "ApparentSizeFade": "0 0",
                 "BlurAmount": 0.5,
                 "BlurOpacity": 0.91,
                 "BlurSpacing": 0.73,
@@ -4240,6 +4450,7 @@
                 "LeadingTrail": true,
                 "Lighting": false,
                 "MotionBlur": false,
+                "NormalTexture": null,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -4248,6 +4459,8 @@
                 "OnComponentUpdate": null,
                 "Opaque": false,
                 "PlaybackSpeed": 1,
+                "Refraction": false,
+                "RefractionStrength": 8,
                 "RenderOptions": {
                   "GameLayer": true,
                   "OverlayLayer": false,
@@ -4272,7 +4485,10 @@
                         "LoopEnd": -1,
                         "Frames": [
                           {
-                            "Texture": "textures/particles/smoke/smoke_loop_a.vtex",
+                            "Texture": {
+                              "Id": "efde0367-4120-44af-851c-c8df4a2d9269",
+                              "Path": "textures/particles/smoke/smoke_loop_a.vtex"
+                            },
                             "BroadcastMessages": []
                           }
                         ]
@@ -4283,7 +4499,11 @@
                   "compiled": null
                 },
                 "StartingAnimationName": "Default",
-                "TextureFilter": "Bilinear"
+                "StretchFadeIn": 0,
+                "StretchLengthLimits": "0,2000",
+                "StretchTime": 0.1,
+                "TextureFilter": "Bilinear",
+                "VelocityStretch": false
               },
               {
                 "__type": "Sandbox.ParticleSphereEmitter",
@@ -4295,7 +4515,10 @@
                 "DestroyOnEnd": false,
                 "DistanceBias": "1,1,1",
                 "Duration": 5,
+                "LocalDirection": false,
                 "Loop": true,
+                "MinimumRadius": 0,
+                "NormalizeBias": false,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -4304,6 +4527,7 @@
                 "OnComponentUpdate": null,
                 "OnEdge": false,
                 "OneSidedAxes": "None",
+                "RadialVelocity": 0,
                 "Radius": 2,
                 "Rate": 80,
                 "RateOverDistance": 0,
@@ -4630,15 +4854,22 @@
                 "Flags": 0,
                 "BodyGroups": 18446744073709551615,
                 "CreateAttachments": false,
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "MaterialGroup": null,
                 "MaterialOverride": null,
                 "Materials": {
                   "indexed": {
-                    "0": "materials/dev/primary_white_trans.vmat"
+                    "0": {
+                      "Id": "ba014116-3c86-45be-9511-b0ec3cd87c07",
+                      "Path": "materials/dev/primary_white_trans.vmat"
+                    }
                   }
                 },
-                "Model": "models/dev/sphere.vmdl",
+                "Model": {
+                  "Id": "00000000-0000-0000-f09f-a6f0fe7f0000",
+                  "Path": "models/dev/sphere.vmdl"
+                },
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -4691,6 +4922,7 @@
                   "go": "7e60c9af-5288-40f9-bedb-c6dcf35abd30",
                   "component_type": "HealthSystem"
                 },
+                "LobbyManager": null,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -4738,6 +4970,7 @@
             "FogStrength": 0,
             "IsSorted": false,
             "Lighting": false,
+            "NormalTexture": null,
             "OnAnimationEnd": null,
             "OnAnimationStart": null,
             "OnBroadcastMessage": null,
@@ -4750,6 +4983,8 @@
             "Opaque": true,
             "OverlayColor": "1,1,1,1",
             "PlaybackSpeed": 1,
+            "Refraction": false,
+            "RefractionStrength": 8,
             "RenderOptions": {
               "GameLayer": false,
               "OverlayLayer": true,
@@ -4772,7 +5007,10 @@
                     "LoopEnd": -1,
                     "Frames": [
                       {
-                        "Texture": "textures/shapes/ring-dot1.vtex",
+                        "Texture": {
+                          "Id": "73d4eda0-5f95-44dd-a384-31862af25fc3",
+                          "Path": "textures/shapes/ring-dot1.vtex"
+                        },
                         "BroadcastMessages": []
                       }
                     ]
@@ -4795,6 +5033,7 @@
             "ColorMix": 1,
             "ColorTint": "150,0,0,1",
             "CoverageAmount": 1,
+            "CoverageFadeIn": 0,
             "CoverageRange": 0.07,
             "Decals": [
               {
@@ -4843,7 +5082,11 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
-        "ExcludedBodies": "",
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
         "IncludedBodies": "",
         "DeferGeneration": false,
         "CustomBounds": false

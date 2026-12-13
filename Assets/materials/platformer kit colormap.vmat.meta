@@ -13,9 +13,7 @@
       "Resources": null,
       "PublishUsedAssetsOnly": false,
       "PackageReferences": null,
-      "EditorReferences": [
-        "duccsoft.forest_ground_tmat#60683"
-      ],
+      "EditorReferences": [],
       "Mounts": null,
       "IsStandaloneOnly": false,
       "AI": {

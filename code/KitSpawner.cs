@@ -12,11 +12,13 @@ public sealed class KitSpawner : Component
 
 	protected override void OnStart()
 	{
+		if ( !Networking.IsHost ) return;
 		SpawnKit();
 	}
 
 	protected override void OnFixedUpdate()
 	{
+		if ( !Networking.IsHost ) return;
 		// Solange currentKit Valid ist bleibt der NextSpawn auf Cooldown
 		if (currentKit.IsValid() ) NextSpawn = SpawnCooldown;
 		// GhostKit?

@@ -52,6 +52,7 @@ public sealed class MonsterSpawner : Component, HealthSystem.IHealthEvent
 			child.GetComponent<Rigidbody>().ApplyImpulse( (child.WorldPosition - GameObject.WorldPosition).Normal * 3 * child.GetComponent<Rigidbody>().Mass );
 			child.GetComponent<Rigidbody>().AngularVelocity = random.VectorInSphere( random.Float( 3, 5 ) );
 		}
+		GameObject.Destroy();
 	}
 
 

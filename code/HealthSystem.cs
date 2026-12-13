@@ -12,6 +12,7 @@ public sealed class HealthSystem : Component, HealthSystem.IHealthEvent
 	[Property] float SetPoints = 500;
 	[Property] SpriteRenderer HealthbarRenderer;
 	IEnumerable<ModelRenderer> ModelRendererList;
+	Material originalOverride;
 	Color originalTint;
 	Material dmgMaterial = Material.Load( "materials/damage-material.vmat" );
 
@@ -49,7 +50,11 @@ public sealed class HealthSystem : Component, HealthSystem.IHealthEvent
 		HighscoreManager = Scene.Get<HighscoreManager>();
 		MainCamera = Scene.GetComponentInChildren<CameraComponent>();
 		ModelRendererList = GetComponentsInChildren<ModelRenderer>();
-		if (ModelRendererList.Count<ModelRenderer>() > 0) originalTint = ModelRendererList.First<ModelRenderer>().Tint;
+		if ( ModelRendererList.Count<ModelRenderer>() > 0 ) 
+		{
+			originalTint = ModelRendererList.First<ModelRenderer>().Tint;
+			if ( ModelRendererList.First<ModelRenderer>().MaterialOverride != null ) originalOverride = ModelRendererList.First<ModelRenderer>().MaterialOverride;
+		}
 
 		CurrentHealth = SetHealth;
 
@@ -119,7 +124,7 @@ public sealed class HealthSystem : Component, HealthSystem.IHealthEvent
 		foreach ( var renderer in ModelRendererList )
 		{
 			renderer.Tint = originalTint;
-			renderer.MaterialOverride = null;
+			renderer.MaterialOverride = originalOverride;
 		}
 
 		if ( GameObject.Tags.Has( "player" ) )

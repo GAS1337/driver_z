@@ -222,6 +222,7 @@
                 "Flags": 0,
                 "BodyGroups": 18446744073709551615,
                 "CreateAttachments": false,
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "MaterialGroup": null,
                 "MaterialOverride": {
@@ -541,7 +542,11 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
-        "ExcludedBodies": "",
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
         "IncludedBodies": "",
         "DeferGeneration": false,
         "CustomBounds": false

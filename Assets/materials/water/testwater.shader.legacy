@@ -76,8 +76,12 @@ PS
 	RenderState( CullMode, F_RENDER_BACKFACES ? NONE : DEFAULT );
 		
 	SamplerState g_sSampler0 < Filter( ANISO ); AddressU( WRAP ); AddressV( WRAP ); >;
-	CreateInputTexture2D( Texture_ps_0, Srgb, 8, "None", "_color", ",0/,0/0", DefaultFile( "materials/graveyard kit colormap.png" ) );
+	CreateInputTexture2D( Texture_ps_0, Srgb, 8, "None", "_color", ",0/,0/0", DefaultFile( "materials/water/sea.color.png" ) );
+	CreateInputTexture2D( Texture_ps_1, Srgb, 8, "None", "_normal", ",0/,0/0", DefaultFile( "materials/water/fallback-normals1.tif" ) );
+	CreateInputTexture2D( Texture_ps_2, Srgb, 8, "None", "_color", ",0/,0/0", DefaultFile( "materials/water/water.normal.pillow.png" ) );
 	Texture2D g_tTexture_ps_0 < Channel( RGBA, Box( Texture_ps_0 ), Srgb ); OutputFormat( DXT5 ); SrgbRead( True ); >;
+	Texture2D g_tTexture_ps_1 < Channel( RGBA, Box( Texture_ps_1 ), Srgb ); OutputFormat( DXT5 ); SrgbRead( True ); >;
+	Texture2D g_tTexture_ps_2 < Channel( RGBA, Box( Texture_ps_2 ), Srgb ); OutputFormat( DXT5 ); SrgbRead( True ); >;
 	TextureAttribute( LightSim_DiffuseAlbedoTexture, g_tTexture_ps_0 )
 	TextureAttribute( RepresentativeTexture, g_tTexture_ps_0 )
 	
@@ -95,11 +99,17 @@ PS
 		m.Emission = float3( 0, 0, 0 );
 		m.Transmission = 0;
 		
-		float4 l_0 = Tex2DS( g_tTexture_ps_0, g_sSampler0, float2( g_flTime, g_flTime ) );
+		float l_0 = g_flTime / 7.5;
+		float2 l_1 = TileAndOffsetUv( i.vTextureCoords.xy, float2( 1, 1 ), float2( l_0, l_0 ) );
+		float4 l_2 = Tex2DS( g_tTexture_ps_0, g_sSampler0, l_1 );
+		float4 l_3 = Tex2DS( g_tTexture_ps_1, g_sSampler0, l_1 );
+		float4 l_4 = Tex2DS( g_tTexture_ps_2, g_sSampler0, l_1 );
+		float4 l_5 = saturate( lerp( l_3, l_4, 1 ) );
 		
-		m.Albedo = l_0.xyz;
+		m.Albedo = l_2.xyz;
 		m.Opacity = 1;
-		m.Roughness = 1;
+		m.Normal = l_5.xyz;
+		m.Roughness = 0.52040815;
 		m.Metalness = 0;
 		m.AmbientOcclusion = 1;
 		

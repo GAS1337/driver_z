@@ -1,21 +1,12 @@
-HEADER
-{
-	Description = "True 3D Volume Voxelizer";
-}
+// pp_voxel: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "True 3D Volume Voxelizer";
 
-FEATURES
-{
-	#include "common/features.hlsl"
-}
+#include "sbox/pass.slangh"
 
-MODES
-{
-    Default();
-    Forward();
-}
+Mode( Default );
+Mode( Forward );
+#include "common/features.hlsl"
 
-COMMON
-{
 	#include "common/shared.hlsl"
 
     struct VertexInput
@@ -29,25 +20,23 @@ COMMON
         float4 vPositionPs : SV_POSITION;
         float2 vTexCoord : TEXCOORD0;
     };
-}
 
 //=============================================================================
 
-VS
+#if ( PROGRAM == VFX_PROGRAM_VS )
+[shader( "vertex" )] PixelInput MainVs( VertexInput i )
 {
-	PixelInput MainVs( VertexInput i )
-	{
-		PixelInput o;
-		o.vPositionPs = float4(i.vPositionOs.xyz, 1.0f);
-		o.vTexCoord = i.vTexCoord;
-		return o;
-	}
+	PixelInput o;
+	o.vPositionPs = float4(i.vPositionOs.xyz, 1.0f);
+	o.vTexCoord = i.vTexCoord;
+	return o;
 }
+
+#endif // VS
 
 //=============================================================================
 
-PS
-{
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "postprocess/shared.hlsl"
     #include "postprocess/common.hlsl"
 
@@ -63,7 +52,7 @@ PS
         float flDepth : SV_Depth; 
     };
 
-    PixelOutput MainPs( PixelInput i )
+    [shader( "pixel" )] PixelOutput MainPs( PixelInput i )
 	{
         PixelOutput o;
         float2 vScreenPos = i.vPositionPs.xy;
@@ -107,4 +96,5 @@ PS
 
         return o;
 	}
-}
+
+#endif // PS

@@ -1,24 +1,15 @@
-HEADER
-{
-	Description = "Low Poly Baum mit Simplex Wind";
-}
+// windy-ghost-no-noise: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Low Poly Baum mit Simplex Wind";
 
-FEATURES
-{
-	#include "common/features.hlsl"
-}
+#include "sbox/pass.slangh"
 
-MODES
-{
-	Forward();
-	Depth();
-	ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
+Mode( Forward );
+Mode( Depth );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
+#include "common/features.hlsl"
 
-COMMON
-{
 	#include "common/shared.hlsl"
-    #include "procedural.hlsl" // Wichtig für Simplex2D
+    #include "procedural.hlsl" // Wichtig fï¿½r Simplex2D
 
     struct VertexInput
     {
@@ -30,18 +21,16 @@ COMMON
         #include "common/pixelinput.hlsl"
         float3 vPositionOs : TEXCOORD14;
     };
-}
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
 
-    PixelInput MainVs( VertexInput v )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput v )
     {
         // 1. Standard Transformation
         PixelInput i = ProcessVertex( v );
         
-        // --- PARAMETER FÜR SANFTES BIEGEN ---
+        // --- PARAMETER Fï¿½R SANFTES BIEGEN ---
         float3 windDirection = float3( 1.0f, 0.5f, 0.0f ); 
         float windSpeed = 0.15f;        
         float windFrequency = 0.00008f;  
@@ -55,7 +44,7 @@ VS
         float sway = sin( g_flTime * 0.8f + worldSample * 10.0f ) * 0.3f + 0.7f;
         float finalSway = sway * windGust * swayAmplitude;
 
-        // --- PARAMETER FÜR DYNAMISCHEN DETAIL-WIGGLE ---
+        // --- PARAMETER Fï¿½R DYNAMISCHEN DETAIL-WIGGLE ---
         float dynamicStrength = (4.5f + windGust * 0.8f) * 0.5f; 
         float dynamicSpeed = (0.3f + windGust * 0.0005f); 
 
@@ -69,7 +58,7 @@ VS
         float heightMask = pow( saturate( 1.0f - ( v.vPositionOs.z * 0.008f ) ), 2.0f ); 
         
         // 4. Anwendung
-        // Haupt-Sway (Wirkt jetzt unten am stärksten)
+        // Haupt-Sway (Wirkt jetzt unten am stï¿½rksten)
         i.vPositionWs.xyz += windDirection * finalSway * heightMask;
 
         // Detail-Wiggle
@@ -81,17 +70,17 @@ VS
         i.vPositionOs = v.vPositionOs.xyz;
         return FinalizeVertex( i );
     }
-}
 
-PS
-{
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
 
     CreateInputTexture2D( ColorTexture, Srgb, 8, "None", "_color", "Albedo", DefaultFile( "materials/default/default_color.tga" ) );
     Texture2D g_tColor < Channel( RGBA, Box( ColorTexture ), Srgb ); OutputFormat( DXT5 ); SrgbRead( True ); >;
     SamplerState g_sSampler < Filter( ANISO ); AddressU( WRAP ); AddressV( WRAP ); >;
 
-	float4 MainPs( PixelInput i ) : SV_Target0
+	[shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
 	{
 		Material m = Material::Init( i );
 		
@@ -104,4 +93,5 @@ PS
 		
 		return ShadingModelStandard::Shade( m );
 	}
-}
+
+#endif // PS

@@ -203,6 +203,7 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 					}
 					else if ( SightlineTrace.GameObject.GetComponent<VampireBrain>() != null )
 					{
+						SightlineTrace.GameObject.Parent.Network.TakeOwnership();
 						newBulletSparkEnemy = BulletSparkEnemy.Clone( SightlineTrace.HitPosition, Rotation.LookAt( SightlineTrace.Normal, Vector3.Up ) );
 
 						SightlineTrace.GameObject.GetComponent<VampireBrain>().CurrentState = VampireState.Staggered;
@@ -215,6 +216,7 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 					}
 					else if ( SightlineTrace.GameObject.GetComponent<GhostBrain>() != null )
 					{
+						SightlineTrace.GameObject.Parent.Network.TakeOwnership();
 						newBulletSparkEnemy = BulletSparkEnemyGhost.Clone( SightlineTrace.HitPosition, Rotation.LookAt( SightlineTrace.Normal, Vector3.Up ) );
 
 						SightlineTrace.GameObject.GetComponent<GhostBrain>().CurrentState = GhostState.Staggered;
@@ -288,8 +290,8 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 		Sound.Play( "sounds/grenadelauncher.sound", Muzzle.WorldPosition );
 
 		GameObject newRocket = Rocket.Clone( Muzzle.WorldPosition, Rotation.LookAt( MainCamera.WorldRotation.Forward, Vector3.Up ) );
+		newRocket.NetworkSpawn( GameObject.Network.Owner );
 		newRocket.GetComponentInChildren<Rigidbody>().Velocity = (SightlineTrace.EndPosition - Muzzle.WorldPosition).Normal * RocketSpeed;
-		newRocket.NetworkSpawn();
 
 		CurrentRockets--;
 	}

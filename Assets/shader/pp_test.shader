@@ -1,35 +1,25 @@
+// pp_test: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 
-HEADER
-{
-	Description = "";
-}
+// HEADER: Description = "";
 
-FEATURES
-{
-	#include "common/features.hlsl"
-}
+#include "sbox/pass.slangh"
 
-MODES
-{
-	Forward();
-	Depth();
-	ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
+Mode( Forward );
+Mode( Depth );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
+#include "common/features.hlsl"
 
-COMMON
-{
-	#ifndef S_ALPHA_TEST
-	#define S_ALPHA_TEST 0
-	#endif
-	#ifndef S_TRANSLUCENT
-	#define S_TRANSLUCENT 0
-	#endif
-	
-	#include "common/shared.hlsl"
-	#include "procedural.hlsl"
+#ifndef S_ALPHA_TEST
+#define S_ALPHA_TEST 0
+#endif
+#ifndef S_TRANSLUCENT
+#define S_TRANSLUCENT 0
+#endif
 
-	#define S_UV2 1
-}
+#include "common/shared.hlsl"
+#include "procedural.hlsl"
+
+#define S_UV2 1
 
 struct VertexInput
 {
@@ -50,39 +40,40 @@ struct PixelInput
 	#endif
 };
 
-VS
-{
-	#include "common/vertex.hlsl"
+#if ( PROGRAM == VFX_PROGRAM_VS )
+#include "common/vertex.hlsl"
 
-	PixelInput MainVs( VertexInput v )
-	{
-		
-		PixelInput i;
-		i.vPositionPs = float4(v.vPositionOs.xy, 0.0f, 1.0f );
-		i.vPositionWs = float3(v.vTexCoord, 0.0f);
-		
-		return i;
-		
-	}
-}
-
-PS
+[shader( "vertex" )] PixelInput MainVs( VertexInput v )
 {
-	#include "common/pixel.hlsl"
-	#include "postprocess/functions.hlsl"
-	#include "postprocess/common.hlsl"
-	RenderState( CullMode, F_RENDER_BACKFACES ? NONE : DEFAULT );
-		
-	Texture2D g_tColorBuffer < Attribute( "ColorBuffer" ); SrgbRead ( true ); >;
 	
-	float4 MainPs( PixelInput i ) : SV_Target0
-	{
-
-		
-		float l_0 = Depth::Get( i.vPositionSs.xy );
-		float l_1 = Depth::GetLinear( i.vPositionSs.xy );
-		
-
-		return float4( float3( l_0, l_0, l_0 ), l_1 );
-	}
+	PixelInput i;
+	i.vPositionPs = float4(v.vPositionOs.xy, 0.0f, 1.0f );
+	i.vPositionWs = float3(v.vTexCoord, 0.0f);
+	
+	return i;
+	
 }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
+#include "common/pixel.hlsl"
+#include "postprocess/functions.hlsl"
+#include "postprocess/common.hlsl"
+RenderState( CullMode, F_RENDER_BACKFACES ? NONE : DEFAULT );
+	
+Texture2D g_tColorBuffer < Attribute( "ColorBuffer" ); SrgbRead ( true ); >;
+
+[shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
+{
+
+	
+	float l_0 = Depth::Get( i.vPositionSs.xy );
+	float l_1 = Depth::GetLinear( i.vPositionSs.xy );
+	
+
+	return float4( float3( l_0, l_0, l_0 ), l_1 );
+}
+
+#endif // PS
+

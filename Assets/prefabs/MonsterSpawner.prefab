@@ -13,7 +13,7 @@
     "NetworkFlags": 0,
     "NetworkOrphaned": 0,
     "NetworkTransmit": true,
-    "OwnerTransfer": 1,
+    "OwnerTransfer": 0,
     "Components": [
       {
         "__type": "MonsterSpawner",
@@ -68,7 +68,10 @@
         "Elasticity": null,
         "Friction": null,
         "IsTrigger": false,
-        "Model": "models/graveyard kit/gravestone-roof.vmdl",
+        "Model": {
+          "Id": "d17e3794-c5e4-4e95-8570-ba45865a536b",
+          "Path": "models/graveyard kit/gravestone-roof.vmdl"
+        },
         "OnComponentDestroy": null,
         "OnComponentDisabled": null,
         "OnComponentEnabled": null,
@@ -81,7 +84,10 @@
         "OnTriggerExit": null,
         "RollingResistance": null,
         "Static": true,
-        "Surface": "surfaces/bone.surface",
+        "Surface": {
+          "Id": "8c034096-7aab-4b8f-875b-a2ca248421cf",
+          "Path": "surfaces/bone.surface"
+        },
         "SurfaceVelocity": "0,0,0"
       }
     ],
@@ -109,11 +115,18 @@
             "Flags": 0,
             "BodyGroups": 18446744073709551615,
             "CreateAttachments": false,
+            "LightmapOffset": null,
             "LodOverride": null,
             "MaterialGroup": null,
-            "MaterialOverride": "shader/scanner.vmat",
+            "MaterialOverride": {
+              "Id": "28d4041b-7fae-4db1-abf0-ec06fd59ba31",
+              "Path": "shader/scanner-halloween.vmat"
+            },
             "Materials": null,
-            "Model": "models/graveyard kit/gravestone-roof.vmdl",
+            "Model": {
+              "Id": "d17e3794-c5e4-4e95-8570-ba45865a536b",
+              "Path": "models/graveyard kit/gravestone-roof.vmdl"
+            },
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -157,9 +170,13 @@
                 "ColorMix": 1,
                 "ColorTint": "0.09412,0.08627,0.12941,1",
                 "CoverageAmount": 1,
+                "CoverageFadeIn": 0,
                 "CoverageRange": 0.07,
                 "Decals": [
-                  "decals/bullethole.decal"
+                  {
+                    "Id": "72a2b574-b08f-40be-9340-630c54ba836f",
+                    "Path": "decals/bullethole.decal"
+                  }
                 ],
                 "Depth": 8,
                 "LifeTime": 0,
@@ -208,9 +225,13 @@
                 "ColorMix": 1,
                 "ColorTint": "0.09412,0.08627,0.12941,1",
                 "CoverageAmount": 1,
+                "CoverageFadeIn": 0,
                 "CoverageRange": 0.07,
                 "Decals": [
-                  "decals/bullethole.decal"
+                  {
+                    "Id": "72a2b574-b08f-40be-9340-630c54ba836f",
+                    "Path": "decals/bullethole.decal"
+                  }
                 ],
                 "Depth": 8,
                 "LifeTime": 0,
@@ -259,9 +280,13 @@
                 "ColorMix": 1,
                 "ColorTint": "0.09725,0.08783,0.13023,1",
                 "CoverageAmount": 1,
+                "CoverageFadeIn": 0,
                 "CoverageRange": 0.07,
                 "Decals": [
-                  "decals/bullethole.decal"
+                  {
+                    "Id": "72a2b574-b08f-40be-9340-630c54ba836f",
+                    "Path": "decals/bullethole.decal"
+                  }
                 ],
                 "Depth": 8,
                 "LifeTime": 0,
@@ -310,9 +335,13 @@
                 "ColorMix": 1,
                 "ColorTint": "0.09725,0.08783,0.13023,1",
                 "CoverageAmount": 1,
+                "CoverageFadeIn": 0,
                 "CoverageRange": 0.07,
                 "Decals": [
-                  "decals/bullethole.decal"
+                  {
+                    "Id": "72a2b574-b08f-40be-9340-630c54ba836f",
+                    "Path": "decals/bullethole.decal"
+                  }
                 ],
                 "Depth": 8,
                 "LifeTime": 0,
@@ -361,9 +390,13 @@
                 "ColorMix": 1,
                 "ColorTint": "0.09725,0.08783,0.13023,1",
                 "CoverageAmount": 1,
+                "CoverageFadeIn": 0,
                 "CoverageRange": 0.07,
                 "Decals": [
-                  "decals/bullethole.decal"
+                  {
+                    "Id": "72a2b574-b08f-40be-9340-630c54ba836f",
+                    "Path": "decals/bullethole.decal"
+                  }
                 ],
                 "Depth": 8,
                 "LifeTime": 0,
@@ -402,7 +435,7 @@
         "NetworkFlags": 0,
         "NetworkOrphaned": 0,
         "NetworkTransmit": true,
-        "OwnerTransfer": 1,
+        "OwnerTransfer": 0,
         "Components": [
           {
             "__type": "Sandbox.LineRenderer",
@@ -615,7 +648,10 @@
       {
         "__guid": "164b213e-618b-4f75-ba46-0b02bfa7b1d9",
         "__version": 2,
-        "__Prefab": "prefabs/blitz.prefab",
+        "__Prefab": {
+          "Id": "f85cf808-73d5-4055-8d90-72b9764cf8c0",
+          "Path": "prefabs/blitz.prefab"
+        },
         "__PrefabInstancePatch": {
           "AddedObjects": [],
           "RemovedObjects": [],
@@ -662,14 +698,14 @@
         },
         "__PrefabIdToInstanceId": {
           "7463dcb4-7f57-4f88-8fa4-c4f1265d7a46": "164b213e-618b-4f75-ba46-0b02bfa7b1d9",
-          "4c88c4cb-51ec-4419-a68d-046f9eeccf3a": "21581105-778a-4ebd-b8fc-3f95d2dc3198",
           "3144dffc-b8f7-4dc8-84fd-2953278ad9b7": "e04743f0-b0f5-4643-abc8-1b4a2fa888bf",
-          "03bed987-7334-4f06-a746-a97e4eb74945": "a59c46e7-e3b9-4f66-88bc-f90523c875ef",
           "5def2f40-79bb-484e-864a-418f2b31a645": "05a7082c-89f4-46cb-807a-a7cc33e7d398",
-          "fe5a74fc-1987-4148-b88a-2fe3d0ca1fe9": "2e811a4d-e533-49dd-bd1d-7500fb618f09",
-          "9508ecb6-b175-4052-8554-791ae8b65b03": "d124dbac-496c-4af7-bd52-cb608b750c0a",
           "60b37129-d82d-4293-819f-5d1145834442": "f7a0801f-d5df-4c2a-9d5b-5e975867e685",
-          "61f24009-dd48-4287-b2fa-0a0828e7199a": "513443e1-8023-4af6-a175-56d089e875c5"
+          "61f24009-dd48-4287-b2fa-0a0828e7199a": "513443e1-8023-4af6-a175-56d089e875c5",
+          "fe5a74fc-1987-4148-b88a-2fe3d0ca1fe9": "2e811a4d-e533-49dd-bd1d-7500fb618f09",
+          "4c88c4cb-51ec-4419-a68d-046f9eeccf3a": "21581105-778a-4ebd-b8fc-3f95d2dc3198",
+          "9508ecb6-b175-4052-8554-791ae8b65b03": "d124dbac-496c-4af7-bd52-cb608b750c0a",
+          "03bed987-7334-4f06-a746-a97e4eb74945": "a59c46e7-e3b9-4f66-88bc-f90523c875ef"
         }
       },
       {
@@ -730,6 +766,11 @@
                 }
               ]
             },
+            "AngularVelocity": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            },
             "ApplyAlpha": true,
             "ApplyColor": true,
             "ApplyRotation": true,
@@ -765,11 +806,15 @@
               "ConstantA": "0.18317,0.18317,0.18317,1",
               "ConstantB": "1,1,1,1"
             },
+            "InitialPitch": 0,
+            "InitialRoll": 0,
+            "InitialScale": 1,
             "InitialVelocity": {
               "X": 0,
               "Y": 0,
               "Z": 0
             },
+            "InitialYaw": 0,
             "Lifetime": {
               "Type": "Range",
               "Evaluation": "Seed",
@@ -801,6 +846,7 @@
               "Evaluation": "Seed",
               "Constants": "50,60,0,0"
             },
+            "SequenceFitToLifetime": false,
             "SequenceId": 0,
             "SequenceSpeed": 0.10000019,
             "SequenceTime": 1,
@@ -831,6 +877,7 @@
             "__version": 2,
             "Additive": false,
             "Alignment": "LookAtCamera",
+            "ApparentSizeFade": "0 0",
             "BlurAmount": 0.5,
             "BlurOpacity": 0.91,
             "BlurSpacing": 0.73,
@@ -842,6 +889,7 @@
             "LeadingTrail": true,
             "Lighting": false,
             "MotionBlur": false,
+            "NormalTexture": null,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -850,6 +898,8 @@
             "OnComponentUpdate": null,
             "Opaque": false,
             "PlaybackSpeed": 1,
+            "Refraction": false,
+            "RefractionStrength": 8,
             "RenderOptions": {
               "GameLayer": true,
               "OverlayLayer": false,
@@ -874,7 +924,10 @@
                     "LoopEnd": -1,
                     "Frames": [
                       {
-                        "Texture": "textures/particles/smoke/smoke_loop_a.vtex",
+                        "Texture": {
+                          "Id": "efde0367-4120-44af-851c-c8df4a2d9269",
+                          "Path": "textures/particles/smoke/smoke_loop_a.vtex"
+                        },
                         "BroadcastMessages": []
                       }
                     ]
@@ -885,7 +938,11 @@
               "compiled": null
             },
             "StartingAnimationName": "Default",
-            "TextureFilter": "Bilinear"
+            "StretchFadeIn": 0,
+            "StretchLengthLimits": "0,2000",
+            "StretchTime": 0.1,
+            "TextureFilter": "Bilinear",
+            "VelocityStretch": false
           },
           {
             "__type": "Sandbox.ParticleSphereEmitter",
@@ -897,7 +954,10 @@
             "DestroyOnEnd": false,
             "DistanceBias": "1,1,1",
             "Duration": 5,
+            "LocalDirection": false,
             "Loop": true,
+            "MinimumRadius": 0,
+            "NormalizeBias": false,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -906,6 +966,7 @@
             "OnComponentUpdate": null,
             "OnEdge": false,
             "OneSidedAxes": "None",
+            "RadialVelocity": 0,
             "Radius": 100,
             "Rate": 2,
             "RateOverDistance": 0,
@@ -917,6 +978,7 @@
     ],
     "__properties": {
       "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
       "TimeScale": 1,
       "WantsSystemScene": true,
       "Metadata": {},
@@ -929,7 +991,11 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
-        "ExcludedBodies": "",
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
         "IncludedBodies": "",
         "DeferGeneration": false,
         "CustomBounds": false

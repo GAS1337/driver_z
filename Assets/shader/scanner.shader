@@ -1,24 +1,14 @@
-HEADER
-{
-	Description = "Scanner Shader (Statisch mit Colormap)";
-}
+// scanner-pulse: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Scanner Shader mit Colormap";
 
-FEATURES
-{
-	#include "common/features.hlsl"
-}
+#include "sbox/pass.slangh"
 
-MODES
-{
-	Forward();
-	Depth();
-	ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
+Mode( Forward );
+Mode( Depth );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
+#include "common/features.hlsl"
 
-COMMON
-{
-	#include "common/shared.hlsl"
-}
+#include "common/shared.hlsl"
 
 struct VertexInput
 {
@@ -34,56 +24,55 @@ struct PixelInput
 
 //=============================================================================
 
-VS
+#if ( PROGRAM == VFX_PROGRAM_VS )
+#include "common/vertex.hlsl"
+
+[shader( "vertex" )] PixelInput MainVs( VertexInput v )
 {
-	#include "common/vertex.hlsl"
+	PixelInput i = ProcessVertex( v );
+	
+	// Deine bestehende Vertex-Transformation (Skalierung)
+	float scale = 1; // sin(g_flTime * 3.0f) * 0.03f + 1.0f;
+	i.vPositionPs.xyz *= scale; 
+	
+	i.vPositionOs = v.vPositionOs.xyz * scale;
+	i.vNormalOs = v.vNormalOs.xyz;
 
-	PixelInput MainVs( VertexInput v )
-	{
-		// Standard-Transformation ohne Skalierung
-		PixelInput i = ProcessVertex( v );
-		
-		// Wir reichen die originalen Objekt-Koordinaten einfach weiter
-		i.vPositionOs = v.vPositionOs.xyz;
-		i.vNormalOs = v.vNormalOs.xyz;
-
-		return FinalizeVertex( i );
-	}
+	return FinalizeVertex( i );
 }
+
+#endif // VS
 
 //=============================================================================
 
-PS
-{
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
 
-    // Material-Editor Eingaben
     CreateInputTexture2D( ColorTexture, Srgb, 8, "None", "_color", "Albedo", DefaultFile( "materials/default/default_color.tga" ) );
     Texture2D g_tColor < Channel( RGBA, Box( ColorTexture ), Srgb ); OutputFormat( DXT5 ); SrgbRead( True ); >;
     SamplerState g_sSampler < Filter( ANISO ); AddressU( WRAP ); AddressV( WRAP ); >;
 
-	float4 MainPs( PixelInput i ) : SV_Target0
+	[shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
 	{
 		Material m = Material::Init( i );
 		
-        // Colormap sampeln
         float4 colormap = Tex2DS( g_tColor, g_sSampler, i.vTextureCoords.xy );
 
         // --- STREIFEN LOGIK ---
-        // Parameter für den einzelnen Streifen
-        float speed = 5.0f;       
-        float frequency = 0.03f;  
-        float thickness = 0.04f; 
+        float speed = 3.0f;       // Wie schnell der Streifen fï¿½llt
+        float frequency = 0.02f;  // Sehr kleine Zahl fï¿½r wenige, breite Wellen
+        float thickness = 0.015f;  // Schwellenwert fï¿½r die Dicke des Streifens
 
-        // Animation basierend auf der vertikalen Z-Achse (Object Space)
+        // i.vPositionOs.z ist die Oben/Unten-Achse in S&box.
+        // Das Minus-Zeichen (-) sorgt dafï¿½r, dass er von Oben nach Unten lï¿½uft.
         float wave = sin( (g_flTime * speed) + ((i.vPositionOs.x + i.vPositionOs.y + i.vPositionOs.z) * frequency) );
         float stripeMask = smoothstep( 1.0f - thickness, 1.0f, wave );
 
         // --- MATERIAL ZUWEISUNG ---
         m.Albedo = colormap.rgb;
         
-        // Weißer Streifen als Emission (Glow)
-        float3 whiteStripe = float3( 1.0f, 0.0f, 0.0f ) * 1.0f; 
+        // Weiï¿½er Streifen (Multiplikator 5.0f fï¿½r starken Glow)
+        float3 whiteStripe = float3( 1.0f, 1.0f, 1.0f ) * 5.0f; 
         m.Emission = whiteStripe * stripeMask;
 
 		m.Opacity = 1.0f; 
@@ -92,4 +81,5 @@ PS
 		
 		return ShadingModelStandard::Shade( m );
 	}
-}
+
+#endif // PS

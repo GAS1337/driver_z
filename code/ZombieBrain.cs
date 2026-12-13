@@ -90,6 +90,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 		GameObject newDecal = BloodDecal.Clone( groundCheck.EndPosition, Rotation.LookAt( groundCheck.Normal, Vector3.Up ).Angles().WithYaw(random.Int(-180, 180)) );
 		newDecal.NetworkSpawn();
 		GameObject _deadClone = DeadZombie.Clone( WorldPosition, WorldRotation, originalScale );
+		_deadClone.NetworkSpawn( GameObject.Network.Owner );
 		foreach (GameObject child in _deadClone.Children )
 		{
 			child.GetComponent<Rigidbody>().Velocity = Body.Velocity;
@@ -97,9 +98,9 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 			child.GetComponent<Rigidbody>().AngularVelocity = random.VectorInSphere( random.Float( 3, 5) );
 			// child.Enabled = random.NextDouble() >= 0.5;
 		}
-		_deadClone.NetworkSpawn();
 
 		Sound.Play( "sounds/zombie-dies.sound", _deadClone.WorldPosition );
+		GameObject.Destroy();	
 	}
 
 	protected override void OnFixedUpdate()
