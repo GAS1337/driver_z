@@ -30,6 +30,7 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 	[Property] GameObject BulletSpark;
 	[Property] GameObject BulletSparkEnemy;
 	[Property] GameObject BulletSparkEnemyGhost;
+	[Property] GameObject RippleParticle;
 	[Property] SpriteRenderer MuzzleFlashSprite;
 	[Property] ParticleEffect MuzzleFlashEffect;
 	[Property] ParticleSphereEmitter MuzzleFlashEmitter;
@@ -190,7 +191,15 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 
 					SinceHit = 0;
 
-					if ( SightlineTrace.GameObject.GetComponent<HealthSystem>().IsValid() ) SightlineTrace.GameObject.GetComponent<HealthSystem>().Damage( 50f );
+					if ( SightlineTrace.GameObject.GetComponent<HealthSystem>().IsValid() ) 
+					{
+						bool isDead = SightlineTrace.GameObject.GetComponent<HealthSystem>().Damage( 50f );
+						if ( isDead ) 
+						{
+							Log.Info( $"Killed {SightlineTrace.GameObject.Name}" );
+							RippleParticle.Clone(SightlineTrace.HitPosition, Rotation.Identity, 1f );
+						}
+					}
 
 					if ( SightlineTrace.GameObject.GetComponent<ZombieBrain>() != null )
 					{

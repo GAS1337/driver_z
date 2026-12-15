@@ -296,6 +296,10 @@
           "_type": "gameobject",
           "go": "c2ff096f-2c41-44ec-83c8-ad8cc4d21c09"
         },
+        "RippleParticle": {
+          "_type": "gameobject",
+          "prefab": "prefabs/ripple-particle.prefab"
+        },
         "Rocket": {
           "_type": "gameobject",
           "prefab": "prefabs/rocket.prefab"
@@ -2736,7 +2740,11 @@
                 "OnComponentEnabled": null,
                 "OnComponentFixedUpdate": null,
                 "OnComponentStart": null,
-                "OnComponentUpdate": null
+                "OnComponentUpdate": null,
+                "RippleParticle": {
+                  "_type": "gameobject",
+                  "prefab": "prefabs/ripple-particle.prefab"
+                }
               }
             ],
             "Children": [

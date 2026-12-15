@@ -1,0 +1,19 @@
+// THIS FILE IS AUTO-GENERATED
+
+Layer0
+{
+	shader "shader/shaderstudio/grayscale-color.shader"
+
+	//---- Albedo ----
+	ColorTexture "materials/custom toy car kit colormap.png"
+
+	//---- Revive Line ----
+	g_flLineGlow "4.000"
+	g_flLineSoftness "0.500"
+	g_flLineThickness "2.000"
+	g_flPreviewHeightOffset "0.000"
+
+	//---- Surface ----
+	g_flMetalness "0.000"
+	g_flRoughness "0.600"
+}

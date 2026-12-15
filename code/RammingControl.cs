@@ -4,6 +4,7 @@ using System;
 public sealed class RammingControl : Component, Component.ITriggerListener
 {
 	[Property] Rigidbody CarBody;
+	[Property] GameObject RippleParticle;
 
 	public void OnTriggerEnter( GameObject other )
 	{
@@ -26,7 +27,12 @@ public sealed class RammingControl : Component, Component.ITriggerListener
 		if ( other.GetComponent<Rigidbody>() != null ) other.GetComponent<Rigidbody>().ApplyImpulse(Vector3.Up * CarBody.Velocity.Length.Remap( 0, 4000, 0, 100000 ) );
 		
 		// Damage
-		other.GetComponent<HealthSystem>().Damage( CarBody.Velocity.Length.Remap(0, 4000, 0, 250) );
+		bool isDead = other.GetComponent<HealthSystem>().Damage( CarBody.Velocity.Length.Remap(0, 4000, 0, 250) );
+		if (isDead)
+		{
+			Log.Info( $"RAMKilled {other.Name}" );
+			RippleParticle.Clone( WorldPosition + CarBody.WorldRotation.Forward * 1000, Rotation.Identity, 1f );
+		}
 		// Damage MonsterSpawner
 		if ( other.GetComponent<MonsterSpawner>() != null ) other.GetComponent<HealthSystem>().Damage( CarBody.Velocity.Length.Remap(0, 4000, 0, 5000) );
 

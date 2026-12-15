@@ -68,8 +68,8 @@
                 {
                   "x": 1,
                   "y": 0,
-                  "in": 0,
-                  "out": 0,
+                  "in": 0.53571427,
+                  "out": -0.53571427,
                   "mode": "Mirrored"
                 }
               ],
@@ -83,7 +83,12 @@
                 }
               ]
             },
-            "ApplyAlpha": false,
+            "AngularVelocity": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            },
+            "ApplyAlpha": true,
             "ApplyColor": true,
             "ApplyRotation": false,
             "ApplyShape": true,
@@ -112,12 +117,56 @@
             "ForceScale": 1,
             "ForceSpace": "World",
             "Friction": 1,
-            "Gradient": "0.70698,0.70698,0.70698,1",
+            "Gradient": {
+              "Type": "Gradient",
+              "Evaluation": "Life",
+              "GradientA": {
+                "blend": "Linear",
+                "color": [
+                  {
+                    "t": 0.075630255,
+                    "c": "1,1,0,1"
+                  },
+                  {
+                    "t": 0.36134455,
+                    "c": "1,0.64706,0,1"
+                  },
+                  {
+                    "t": 0.82563025,
+                    "c": "0.77674,0.5026,0,1"
+                  }
+                ],
+                "alpha": [
+                  {
+                    "t": 0,
+                    "a": 1
+                  },
+                  {
+                    "t": 1,
+                    "a": 1
+                  }
+                ]
+              },
+              "GradientB": {
+                "blend": "Linear",
+                "color": [
+                  {
+                    "t": 0.5,
+                    "c": "1,1,1,1"
+                  }
+                ],
+                "alpha": []
+              }
+            },
+            "InitialPitch": 0,
+            "InitialRoll": 0,
+            "InitialScale": 1,
             "InitialVelocity": {
               "X": 0,
               "Y": 0,
               "Z": 100
             },
+            "InitialYaw": 0,
             "Lifetime": {
               "Type": "Range",
               "Evaluation": "Seed",
@@ -147,25 +196,22 @@
             "Scale": {
               "Type": "Curve",
               "Evaluation": "Life",
-              "CurveA": {
-                "rangey": "0.0861111283,1",
-                "frames": [
-                  {
-                    "x": 0,
-                    "y": 1,
-                    "in": 0.2719998,
-                    "out": -0.2719998,
-                    "mode": "Mirrored"
-                  },
-                  {
-                    "x": 1,
-                    "y": 0,
-                    "in": 2.2285717,
-                    "out": -2.2285717,
-                    "mode": "Mirrored"
-                  }
-                ]
-              },
+              "CurveA": [
+                {
+                  "x": 0,
+                  "y": 1,
+                  "in": -1.7484555E-07,
+                  "out": 1.7484555E-07,
+                  "mode": "Mirrored"
+                },
+                {
+                  "x": 1,
+                  "y": 0,
+                  "in": 0.6923078,
+                  "out": -0.6923078,
+                  "mode": "Mirrored"
+                }
+              ],
               "CurveB": [
                 {
                   "x": 0.5,
@@ -176,6 +222,7 @@
                 }
               ]
             },
+            "SequenceFitToLifetime": false,
             "SequenceId": 0,
             "SequenceSpeed": 1,
             "SequenceTime": 1,
@@ -190,7 +237,7 @@
             "Stretch": 0,
             "TimeScale": 1,
             "Timing": "GameTime",
-            "Tint": "0.13891,0.14884,0,1",
+            "Tint": "1,1,1,1",
             "UsePrefabFeature": false,
             "Yaw": {
               "Type": "Range",
@@ -206,23 +253,29 @@
             "__version": 2,
             "Additive": false,
             "Alignment": "LookAtCamera",
+            "ApparentSizeFade": "0 0",
             "BlurAmount": 0.5,
             "BlurOpacity": 0.91,
             "BlurSpacing": 0.73,
+            "CameraFadeFar": 0,
+            "CameraFadeNear": 0,
             "DepthFeather": 0,
             "FaceVelocity": false,
             "FogStrength": 1,
             "LeadingTrail": true,
             "Lighting": false,
             "MotionBlur": false,
+            "NormalTexture": null,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
             "OnComponentFixedUpdate": null,
             "OnComponentStart": null,
             "OnComponentUpdate": null,
-            "Opaque": true,
+            "Opaque": false,
             "PlaybackSpeed": 1,
+            "Refraction": false,
+            "RefractionStrength": 50,
             "RenderOptions": {
               "GameLayer": true,
               "OverlayLayer": false,
@@ -230,9 +283,9 @@
               "AfterUILayer": false
             },
             "RotationOffset": 0,
-            "Scale": 25,
+            "Scale": 20,
             "Shadows": false,
-            "SortMode": "Unsorted",
+            "SortMode": "ByDistance",
             "Sprite": {
               "$compiler": "embed",
               "$source": null,
@@ -243,14 +296,17 @@
                     "FrameRate": 15,
                     "Origin": "0.5,0.5",
                     "LoopMode": "Loop",
+                    "LoopStart": -1,
+                    "LoopEnd": -1,
                     "Frames": [
                       {
                         "Texture": {
                           "$compiler": "texture",
                           "$source": "imagefile",
                           "data": {
-                            "FilePath": "textures/shapes/circle1.png",
+                            "FilePath": "textures/particles/particle_modulate_01.tga",
                             "MaxSize": 4096,
+                            "Lossless": false,
                             "ConvertHeightToNormals": false,
                             "NormalScale": 1,
                             "Rotate": 0,
@@ -277,9 +333,9 @@
                             "Saturation": 1,
                             "Hue": 0,
                             "Colorize": false,
-                            "TargetColor": "0,1,0,1",
+                            "TargetColor": "1,1,1,1",
                             "CacheToDisk": true,
-                            "FormatOverride": "RGBA8888"
+                            "FormatOverride": null
                           },
                           "compiled": null
                         },
@@ -293,18 +349,26 @@
               "compiled": null
             },
             "StartingAnimationName": "Default",
-            "TextureFilter": "Bilinear"
+            "StretchFadeIn": 0,
+            "StretchLengthLimits": "0,2000",
+            "StretchTime": 0.1,
+            "TextureFilter": "Bilinear",
+            "VelocityStretch": false
           },
           {
             "__type": "Sandbox.ParticleSphereEmitter",
             "__guid": "cd3f40ce-0a09-4d99-a791-27fbc0811c68",
             "__enabled": true,
             "Flags": 0,
-            "Burst": 30,
+            "Burst": 20,
             "Delay": 0,
             "DestroyOnEnd": true,
+            "DistanceBias": "1,1,1",
             "Duration": 2,
+            "LocalDirection": false,
             "Loop": false,
+            "MinimumRadius": 0,
+            "NormalizeBias": false,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -312,6 +376,8 @@
             "OnComponentStart": null,
             "OnComponentUpdate": null,
             "OnEdge": false,
+            "OneSidedAxes": "None",
+            "RadialVelocity": 0,
             "Radius": 1,
             "Rate": 0,
             "RateOverDistance": 0,
@@ -323,6 +389,7 @@
     ],
     "__properties": {
       "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
       "TimeScale": 1,
       "WantsSystemScene": true,
       "Metadata": {},
@@ -335,7 +402,11 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
-        "ExcludedBodies": "",
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
         "IncludedBodies": "",
         "DeferGeneration": false,
         "CustomBounds": false
