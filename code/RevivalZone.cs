@@ -3,13 +3,19 @@ using Sandbox;
 public sealed class RevivalZone : Component, Component.ITriggerListener
 {
 	[Sync] public int RevivingCounter { get; set; } = 0;
-	TimeSince SinceReviveStart = 0;
+	[Sync] TimeSince SinceReviveStart { get; set; } = 0;
 	[Property] float ReviveTime = 5.0f;
 	[Property] LobbyManager LobbyManager;
 	[Property] HealthSystem HealthSystem;
 
+	protected override void OnStart()
+	{
+		LobbyManager = Scene.Get<LobbyManager>();
+	}
+
 	protected override void OnUpdate()
 	{
+		if ( IsProxy ) return;
 		if ( RevivingCounter <= 0 )
 		{
 			SinceReviveStart = 0;

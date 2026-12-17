@@ -20,7 +20,7 @@ public sealed class RocketLogic : Component, Component.ITriggerListener
 	public void OnTriggerEnter( Collider other )
 	{
 		// Wenn Player disable model und body
-		if ( other.GameObject.Tags.Has( "player" ) || other.GameObject.Tags.Has( "nograss" ) || other.GameObject.Tags.Has( "achievement" ) ) { return; }
+		if ( (other.GameObject.Tags.Has( "player" ) && !IsProxy) || other.GameObject.Tags.Has( "nograss" ) || other.GameObject.Tags.Has( "achievement" ) ) { return; }
 
 		var ExplosionTrace = Scene.Trace.Sphere( 600, GameObject.WorldPosition, GameObject.WorldPosition )
 			.IgnoreGameObjectHierarchy( this.GameObject )
@@ -83,9 +83,16 @@ public sealed class RocketLogic : Component, Component.ITriggerListener
 			{
 				if ( !hit.GameObject.IsValid ) return;
 
-				Rigidbody hitBody = hit.GameObject.GetComponent<Rigidbody>();
-				Vector3 targetDir = hitBody.WorldPosition + Vector3.Up * 150 - GameObject.WorldPosition;
-				hitBody.ApplyImpulse( (targetDir.Normal + Vector3.Up) * (KnockbackPower * hitBody.Mass * 0.5f) );
+				if ( hit.GameObject.IsProxy ) 
+				{ 
+					hit.GameObject.GetComponentInParent<GunControl>().RpcRocketJump( GameObject.WorldPosition, KnockbackPower );
+				}
+				else 
+				{
+					Rigidbody hitBody = hit.GameObject.GetComponent<Rigidbody>();
+					Vector3 targetDir = hitBody.WorldPosition + Vector3.Up * 150 - GameObject.WorldPosition;
+					hitBody.ApplyImpulse( (targetDir.Normal + Vector3.Up) * (KnockbackPower * hitBody.Mass * 0.5f) );
+				}
 				// hit.GameObject.GetComponentInParent<HealthSystem>().Damage( 0f );
 			}
 			else if ( hit.GameObject.Tags.Has( "dead" ) )

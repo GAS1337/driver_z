@@ -305,6 +305,14 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 		CurrentRockets--;
 	}
 
+	[Rpc.Owner]
+	public void RpcRocketJump(Vector3 impactPos, float power)
+	{
+		if ( !CarBody.IsValid() ) return;
+		Vector3 targetDir = CarBody.WorldPosition + Vector3.Up * 150 - impactPos;
+		CarBody.ApplyImpulse( (targetDir.Normal + Vector3.Up) * (power * CarBody.Mass * 0.5f) );
+	}
+
 	public async Task AnimateGun(float strength)
 	{
 		float duration = 0.1f;

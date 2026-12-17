@@ -317,6 +317,77 @@
           "_type": "gameobject",
           "go": "98a841d1-9f37-41fc-aea4-d48ef9bc5e68"
         }
+      },
+      {
+        "__type": "Nameplate",
+        "__guid": "2786e189-dc44-4e5b-8b92-04b8124f97f0",
+        "__enabled": true,
+        "Flags": 0,
+        "MainCamera": null,
+        "NameRenderer": {
+          "_type": "component",
+          "component_id": "dbf893ad-79b7-4919-9cdb-63d02596eca4",
+          "go": "e4c244ff-71d0-4d2d-b103-3f87db32b22b",
+          "component_type": "TextRenderer"
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      },
+      {
+        "__type": "PlayerColor",
+        "__guid": "074a2a35-a979-48d5-9ef0-c26691c55f26",
+        "__enabled": true,
+        "Flags": 0,
+        "ColorList": [
+          {
+            "Id": "e209acfc-7e25-47c2-a120-6e22b430887d",
+            "Path": "materials/custom toy car kit colormap.vmat"
+          },
+          {
+            "Id": "a0459495-150c-4ef8-bb99-312de93807bb",
+            "Path": "materials/custom toy car kit colormap red.vmat"
+          },
+          {
+            "Id": "57223869-0aee-41a5-bd7f-80ea60dc5a86",
+            "Path": "materials/custom toy car kit colormap yellow.vmat"
+          },
+          {
+            "Id": "984366b8-e62b-413a-b843-4199f6460a95",
+            "Path": "materials/custom toy car kit colormap blue.vmat"
+          },
+          {
+            "Id": "10fb8ff1-3eb7-46de-aac5-a4004dbc558f",
+            "Path": "materials/custom toy car kit colormap purple.vmat"
+          },
+          {
+            "Id": "1da479f5-821a-4b4f-8a1a-12ada773cd91",
+            "Path": "materials/custom toy car kit colormap orange.vmat"
+          },
+          {
+            "Id": "16997669-9226-4ef3-b9f2-0af19dd7669b",
+            "Path": "materials/custom toy car kit colormap green.vmat"
+          },
+          {
+            "Id": "c9869a0e-5c2f-4345-94ea-43324f76273f",
+            "Path": "materials/custom toy car kit colormap cyan.vmat"
+          }
+        ],
+        "ModelRenderer": {
+          "_type": "component",
+          "component_id": "35630cf7-c3e7-4926-9d48-b1ef85f132d2",
+          "go": "9bc9eee7-214d-4de7-b2a2-aed760c4e0d7",
+          "component_type": "ModelRenderer"
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
       }
     ],
     "Children": [
@@ -1468,7 +1539,7 @@
             "Scale": "3,3,1.5",
             "Tags": "",
             "Enabled": true,
-            "NetworkMode": 2,
+            "NetworkMode": 1,
             "NetworkFlags": 0,
             "NetworkOrphaned": 0,
             "NetworkTransmit": true,
@@ -3931,7 +4002,9 @@
                 "AnimationSpeed": 1,
                 "AnimationTimeOffset": 0,
                 "Attenuation": 0.5,
+                "BakedIntoIrradiance": false,
                 "BakeLightIndex": -1,
+                "BakeLightIndexScale": 1,
                 "ConeInner": 5,
                 "ConeOuter": 38,
                 "Contribution": "Diffuse, Specular, Transmissive",
@@ -4068,7 +4141,9 @@
                 "AnimationSpeed": 1,
                 "AnimationTimeOffset": 0,
                 "Attenuation": 0.5,
+                "BakedIntoIrradiance": false,
                 "BakeLightIndex": -1,
+                "BakeLightIndexScale": 1,
                 "ConeInner": 5,
                 "ConeOuter": 38,
                 "Contribution": "Diffuse, Specular, Transmissive",
@@ -4205,7 +4280,9 @@
                 "AnimationSpeed": 1,
                 "AnimationTimeOffset": 0,
                 "Attenuation": 0.5,
+                "BakedIntoIrradiance": false,
                 "BakeLightIndex": -1,
+                "BakeLightIndexScale": 1,
                 "ConeInner": 5,
                 "ConeOuter": 45,
                 "Contribution": "Diffuse, Specular, Transmissive",
@@ -4938,6 +5015,86 @@
                 "OnComponentStart": null,
                 "OnComponentUpdate": null,
                 "ReviveTime": 5
+              }
+            ],
+            "Children": []
+          },
+          {
+            "__guid": "e4c244ff-71d0-4d2d-b103-3f87db32b22b",
+            "__version": 2,
+            "Flags": 0,
+            "Name": "Name",
+            "Position": "0,0,192",
+            "Rotation": "0,0,0,1",
+            "Scale": "1,1,1",
+            "Tags": "",
+            "Enabled": true,
+            "NetworkMode": 1,
+            "NetworkFlags": 0,
+            "NetworkOrphaned": 0,
+            "NetworkTransmit": true,
+            "OwnerTransfer": 1,
+            "Components": [
+              {
+                "__type": "Sandbox.TextRenderer",
+                "__guid": "dbf893ad-79b7-4919-9cdb-63d02596eca4",
+                "__enabled": true,
+                "Flags": 0,
+                "__version": 2,
+                "Billboard": "YOnly",
+                "BlendMode": "Normal",
+                "FogStrength": 0.5,
+                "HorizontalAlignment": "Center",
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "RenderOptions": {
+                  "GameLayer": false,
+                  "OverlayLayer": true,
+                  "BloomLayer": false,
+                  "AfterUILayer": false
+                },
+                "Scale": 0.5,
+                "TextScope": {
+                  "Text": "DISPLAY NAME",
+                  "TextColor": "0.89767,0.89767,0.89767,1",
+                  "FontName": "Poppins",
+                  "FontSize": 100,
+                  "FontWeight": 800,
+                  "FontItalic": false,
+                  "FontVariantNumeric": "Normal",
+                  "LineHeight": 1,
+                  "LetterSpacing": 0,
+                  "WordSpacing": 0,
+                  "FilterMode": "Bilinear",
+                  "FontSmooth": "Auto",
+                  "Outline": {
+                    "Enabled": true,
+                    "Size": 12,
+                    "Color": "0,0,0,1"
+                  },
+                  "Shadow": {
+                    "Enabled": false,
+                    "Size": 4,
+                    "Color": "0,0,0,1",
+                    "Offset": "4,4"
+                  },
+                  "OutlineUnder": {
+                    "Enabled": false,
+                    "Size": 4,
+                    "Color": "0,1,0,1"
+                  },
+                  "ShadowUnder": {
+                    "Enabled": false,
+                    "Size": 4,
+                    "Color": "0,0,0,1",
+                    "Offset": "4,4"
+                  }
+                },
+                "VerticalAlignment": "Center"
               }
             ],
             "Children": []

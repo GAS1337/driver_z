@@ -356,10 +356,10 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 
 			if ( !attackTrace.GameObject.GetComponent<Rigidbody>().IsValid ) return;
 			if (ClosestPlayer.GetComponent<Rigidbody>().Velocity.z < 100 ) 
-			{ 
-				attackTrace.GameObject.GetComponent<Rigidbody>().ApplyImpulse( Vector3.Up * 50000 + (ClosestPlayer.WorldPosition.WithZ(0) - Body.WorldPosition.WithZ(0)).Normal * 300000 );
-				attackTrace.GameObject.GetComponent<Rigidbody>().AngularVelocity 
-					= attackTrace.GameObject.WorldRotation.Forward * attackTrace.GameObject.GetComponent<Rigidbody>().Mass * 5 * attackTrace.GameObject.WorldRotation.Right.Dot( ( ClosestPlayer.WorldPosition - Body.WorldPosition ).Normal);
+			{
+				Rigidbody rb = attackTrace.GameObject.GetComponent<Rigidbody>();
+				rb.ApplyImpulse( Vector3.Up * 50000 + (ClosestPlayer.WorldPosition.WithZ(0) - Body.WorldPosition.WithZ(0)).Normal * 300000 * rb.Mass );
+				rb.AngularVelocity = attackTrace.GameObject.WorldRotation.Forward * rb.Mass * 5 * attackTrace.GameObject.WorldRotation.Right.Dot( ( ClosestPlayer.WorldPosition - Body.WorldPosition ).Normal);
 			}
 		}
 
