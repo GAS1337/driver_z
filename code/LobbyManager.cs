@@ -130,6 +130,12 @@ public sealed class LobbyManager : Component, Component.INetworkListener
 		}
 	}
 
+	[Rpc.Host]
+	public void ChangeDeadPlayerCount( int delta )
+	{
+		DeadPlayerCount += delta;
+	}
+
 	/// <summary>
 	/// Find the most appropriate place to respawn
 	/// </summary>

@@ -63,13 +63,13 @@ public sealed class WheelController : Component
 	protected override void OnFixedUpdate()
 	{
 		if ( Network.IsProxy ) { return; }
-		/*
-		if ( HealthSystem.CurrentHealth <= 0 )
+
+		if ( HealthSystem.IsDead )
 		{ 
 			//Log.Info( "HealthSystem: Car destroyed" ); 
 			Brake(); 
 			return; 
-		}*/
+		}
 
 
 		SetSpeedAndTorque( TargetSpinSpeed );

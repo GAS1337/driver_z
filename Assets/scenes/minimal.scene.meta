@@ -1,1 +1,28 @@
-{"publish":{"Enabled":true,"ProjectConfig":{"Title":"Minimal","Type":"map","Org":"local","Ident":"minimal","Schema":0,"IncludeSourceFiles":false,"Resources":null,"PackageReferences":null,"EditorReferences":null,"Mounts":null,"IsStandaloneOnly":false,"Metadata":{"SingleAssetSource":"scenes/minimal.scene","ParentPackage":"straightgas.graveyard_gunners"}}},"guid":"78c4b0e0-0250-0000-0000-000000000000","sceneCompileDirty":true}
+{
+  "publish": {
+    "Enabled": true,
+    "ProjectConfig": {
+      "Title": "Minimal",
+      "Type": "map",
+      "Org": "local",
+      "Ident": "minimal",
+      "Schema": 0,
+      "IncludeSourceFiles": false,
+      "Resources": null,
+      "PackageReferences": null,
+      "EditorReferences": null,
+      "Mounts": null,
+      "IsStandaloneOnly": false,
+      "Metadata": {
+        "SingleAssetSource": "scenes/minimal.scene",
+        "ParentPackage": "straightgas.graveyard_gunners"
+      }
+    }
+  },
+  "guid": "78c4b0e0-0250-0000-0000-000000000000",
+  "sceneCompileDirty": true,
+  "sceneCompileSettings": {
+    "AggregateCost": 32,
+    "MaxChunkSize": 2048
+  }
+}

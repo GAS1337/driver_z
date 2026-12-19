@@ -23,7 +23,7 @@ public sealed class RevivalZone : Component, Component.ITriggerListener
 		else if ( SinceReviveStart >= ReviveTime )
 		{
 			HealthSystem.Damage( -HealthSystem.SetHealth );
-			LobbyManager.DeadPlayerCount--;
+			LobbyManager.ChangeDeadPlayerCount( -1 );
 			GameObject.Enabled = false;
 		}
 	}

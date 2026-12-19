@@ -62,10 +62,9 @@ public sealed class HighscoreManager : Component
 		}
 	}
 
-	[Rpc.Broadcast]
+	[Rpc.Host]
 	public void IncreaseScore(float amount)
 	{
-		if ( IsProxy ) return;
 		amount *= CalculateMultiplier();
 		amount = (float)Math.Round(amount, 0);
 		CurrentScore += amount;
@@ -123,11 +122,12 @@ public sealed class HighscoreManager : Component
 	}
 
 
-	[Button]
-	public void WriteToLeaderboard() 
+	[Button, Rpc.Broadcast]
+	public void WriteToLeaderboard( int playerCount ) 
 	{
 		// add score to leaderboard
-		Sandbox.Services.Stats.SetValue("LeaderboardTest", CurrentScore );
+		string leaderboardName = playerCount == 1 ? "LeaderboardTest" : "Coop-Leaderboard";
+		Sandbox.Services.Stats.SetValue(leaderboardName, CurrentScore );
 		Sandbox.Services.Achievements.Unlock( "first_leaderboard_entry" );
 		Sandbox.Services.Stats.SetValue( "TimeTest", SinceGameStart );
 		LatestScore = CurrentScore;

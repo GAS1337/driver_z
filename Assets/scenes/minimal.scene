@@ -99,6 +99,7 @@
           "AnimationPattern": "Flicker",
           "AnimationSpeed": 1,
           "AnimationTimeOffset": 0,
+          "BakedIntoIrradiance": false,
           "BakeLightIndex": -1,
           "BakeLightIndexScale": 1,
           "ContactShadows": true,
@@ -1075,13 +1076,14 @@
           "Flags": 0,
           "__version": 2,
           "BakedTexture": {
-            "Id": "f9882799-d23f-4067-b0c1-a1f33d76c085",
-            "Path": "scenes/minimal_scene_data/envmap/bake_f3e304db-baab-4c1a-a4ec-8442585c2d62.vtex"
+            "Id": "d99ed8e6-3d49-4898-9e82-8a42354610ed",
+            "Path": "scenes/minimal_scene_data/envmap/3hehy9cw.vtex"
           },
           "Bounds": {
             "Mins": "-42673.6211,-27774.7891,-512",
             "Maxs": "26016.4199,26518.4297,9280"
           },
+          "ContactHardening": true,
           "DelayBetweenUpdates": 0.1,
           "Feathering": 0.02,
           "FrameInterval": 5,
@@ -617401,6 +617403,7 @@
           "AnimationSpeed": 1,
           "AnimationTimeOffset": 0,
           "Attenuation": 1,
+          "BakedIntoIrradiance": false,
           "BakeLightIndex": -1,
           "BakeLightIndexScale": 1,
           "ConstantAttenuation": 0,

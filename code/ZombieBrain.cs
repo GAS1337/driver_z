@@ -108,7 +108,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 		float minDistanceSq = float.MaxValue;
 		foreach ( GameObject player in LobbyManager.ConnectedPlayers.Values )
 		{
-			if ( !player.IsValid() ) return;
+			if ( !player.IsValid() || player.GetComponent<HealthSystem>().IsDead ) return;
 			float distSq = WorldPosition.DistanceSquared( player.GetComponent<RotationControl>().CarBody.WorldPosition );
 			// Log.Info( player.Name + " is " + distSq + " far away" ); 
 
@@ -355,11 +355,11 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 			attackTrace.GameObject.GetComponentInParent<HealthSystem>().Damage( 500 );
 
 			if ( !attackTrace.GameObject.GetComponent<Rigidbody>().IsValid ) return;
-			if (ClosestPlayer.GetComponent<Rigidbody>().Velocity.z < 100 ) 
+			if ( attackTrace.GameObject.GetComponent<Rigidbody>().Velocity.z < 100 ) 
 			{
 				Rigidbody rb = attackTrace.GameObject.GetComponent<Rigidbody>();
-				rb.ApplyImpulse( Vector3.Up * 50000 + (ClosestPlayer.WorldPosition.WithZ(0) - Body.WorldPosition.WithZ(0)).Normal * 300000 * rb.Mass );
-				rb.AngularVelocity = attackTrace.GameObject.WorldRotation.Forward * rb.Mass * 5 * attackTrace.GameObject.WorldRotation.Right.Dot( ( ClosestPlayer.WorldPosition - Body.WorldPosition ).Normal);
+				rb.ApplyImpulse( (Vector3.Up + (ClosestPlayer.WorldPosition.WithZ(0) - Body.WorldPosition.WithZ(0)).Normal) * 1000 * rb.Mass );
+				rb.AngularVelocity = attackTrace.GameObject.WorldRotation.Forward * 10 * attackTrace.GameObject.WorldRotation.Right.Dot( ( ClosestPlayer.WorldPosition - Body.WorldPosition ).Normal);
 			}
 		}
 

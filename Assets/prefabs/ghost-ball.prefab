@@ -9,7 +9,7 @@
     "Scale": "2,2,2",
     "Tags": "ghost-ball",
     "Enabled": true,
-    "NetworkMode": 2,
+    "NetworkMode": 1,
     "NetworkFlags": 0,
     "NetworkOrphaned": 0,
     "NetworkTransmit": true,
@@ -41,6 +41,7 @@
         "Gravity": true,
         "GravityScale": 0.001,
         "ImpactDamage": 0,
+        "InertiaScale": 1,
         "LinearDamping": 0,
         "Locking": {
           "X": false,
@@ -148,11 +149,15 @@
             "Flags": 0,
             "BodyGroups": 18446744073709551615,
             "CreateAttachments": false,
+            "LightmapOffset": null,
             "LodOverride": null,
             "MaterialGroup": null,
             "MaterialOverride": null,
             "Materials": null,
-            "Model": "models/dev/sphere.vmdl",
+            "Model": {
+              "Id": "00000000-0000-0000-f09f-a6f0fe7f0000",
+              "Path": "models/dev/sphere.vmdl"
+            },
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -228,6 +233,11 @@
                   "mode": "Mirrored"
                 }
               ]
+            },
+            "AngularVelocity": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
             },
             "ApplyAlpha": true,
             "ApplyColor": true,
@@ -369,6 +379,7 @@
             "__version": 2,
             "Additive": false,
             "Alignment": "LookAtCamera",
+            "ApparentSizeFade": "0 0",
             "BlurAmount": 0.5,
             "BlurOpacity": 0.91,
             "BlurSpacing": 0.73,
@@ -380,6 +391,7 @@
             "LeadingTrail": true,
             "Lighting": false,
             "MotionBlur": false,
+            "NormalTexture": null,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -388,6 +400,8 @@
             "OnComponentUpdate": null,
             "Opaque": false,
             "PlaybackSpeed": 1,
+            "Refraction": false,
+            "RefractionStrength": 8,
             "RenderOptions": {
               "GameLayer": true,
               "OverlayLayer": false,
@@ -412,7 +426,10 @@
                     "LoopEnd": -1,
                     "Frames": [
                       {
-                        "Texture": "textures/shapes/circle1.vtex",
+                        "Texture": {
+                          "Id": "dfc09bba-10f4-4bec-8409-e51aa2489ac6",
+                          "Path": "textures/shapes/circle1.vtex"
+                        },
                         "BroadcastMessages": []
                       }
                     ]
@@ -423,7 +440,11 @@
               "compiled": null
             },
             "StartingAnimationName": "Default",
-            "TextureFilter": "Bilinear"
+            "StretchFadeIn": 0,
+            "StretchLengthLimits": "0,2000",
+            "StretchTime": 0.1,
+            "TextureFilter": "Bilinear",
+            "VelocityStretch": false
           },
           {
             "__type": "Sandbox.ParticleSphereEmitter",
@@ -435,7 +456,10 @@
             "DestroyOnEnd": false,
             "DistanceBias": "1,1,1",
             "Duration": 10,
+            "LocalDirection": false,
             "Loop": true,
+            "MinimumRadius": 0,
+            "NormalizeBias": false,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -444,6 +468,7 @@
             "OnComponentUpdate": null,
             "OnEdge": false,
             "OneSidedAxes": "None",
+            "RadialVelocity": 0,
             "Radius": 32,
             "Rate": 100,
             "RateOverDistance": 0,
@@ -502,6 +527,11 @@
                   "mode": "Mirrored"
                 }
               ]
+            },
+            "AngularVelocity": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
             },
             "ApplyAlpha": true,
             "ApplyColor": true,
@@ -621,6 +651,7 @@
             "__version": 2,
             "Additive": false,
             "Alignment": "LookAtCamera",
+            "ApparentSizeFade": "0 0",
             "BlurAmount": 0.5,
             "BlurOpacity": 0.91,
             "BlurSpacing": 0.73,
@@ -632,6 +663,7 @@
             "LeadingTrail": true,
             "Lighting": false,
             "MotionBlur": false,
+            "NormalTexture": null,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -640,6 +672,8 @@
             "OnComponentUpdate": null,
             "Opaque": false,
             "PlaybackSpeed": 1,
+            "Refraction": false,
+            "RefractionStrength": 8,
             "RenderOptions": {
               "GameLayer": true,
               "OverlayLayer": false,
@@ -664,7 +698,10 @@
                     "LoopEnd": -1,
                     "Frames": [
                       {
-                        "Texture": "textures/shapes/circle1.vtex",
+                        "Texture": {
+                          "Id": "dfc09bba-10f4-4bec-8409-e51aa2489ac6",
+                          "Path": "textures/shapes/circle1.vtex"
+                        },
                         "BroadcastMessages": []
                       }
                     ]
@@ -675,7 +712,11 @@
               "compiled": null
             },
             "StartingAnimationName": "Default",
-            "TextureFilter": "Bilinear"
+            "StretchFadeIn": 0,
+            "StretchLengthLimits": "0,2000",
+            "StretchTime": 0.1,
+            "TextureFilter": "Bilinear",
+            "VelocityStretch": false
           },
           {
             "__type": "Sandbox.ParticleRingEmitter",
@@ -729,11 +770,15 @@
             "Flags": 0,
             "BodyGroups": 18446744073709551615,
             "CreateAttachments": false,
+            "LightmapOffset": null,
             "LodOverride": null,
             "MaterialGroup": null,
             "MaterialOverride": null,
             "Materials": null,
-            "Model": "models/dev/sphere.vmdl",
+            "Model": {
+              "Id": "00000000-0000-0000-f09f-a6f0fe7f0000",
+              "Path": "models/dev/sphere.vmdl"
+            },
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -768,7 +813,11 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
-        "ExcludedBodies": "",
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
         "IncludedBodies": "",
         "DeferGeneration": false,
         "CustomBounds": false

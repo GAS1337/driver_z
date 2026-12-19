@@ -48,7 +48,7 @@ public sealed class MonsterManager : Component
 
 		if ( !Networking.IsHost )
 		{
-			Log.Info( $"Owner is wrong?! {GameObject.Network.Owner} != {Connection.Host}" );
+			//Log.Info( $"Owner is wrong?! {GameObject.Network.Owner} != {Connection.Host}" );
 			return;
 		}
 		// Log.Info( $"{GameObject.Network.Owner} == {Connection.Host}" );

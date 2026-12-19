@@ -13,7 +13,7 @@ public sealed class MonsterSpawner : Component, HealthSystem.IHealthEvent
 	public float MonsterScaleFactor = 1f;
 	[Property] public int MaxMonsterSpawns = 1;
 
-	List<GameObject> SpawnedMonsters;
+	[Sync] NetList<GameObject> SpawnedMonsters { get; set; }
 
 	TimeUntil UntilNextSpawn;
 	Random random;
@@ -59,7 +59,7 @@ public sealed class MonsterSpawner : Component, HealthSystem.IHealthEvent
 
 	protected override void OnStart()
 	{
-		SpawnedMonsters = new List<GameObject>();
+		SpawnedMonsters = new NetList<GameObject>();
 
 		random = new Random();
 

@@ -68,14 +68,14 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 	{
 		Log.Info( $"PLAYER {GameObject.Network.Owner.DisplayName} DIED" );
 		Sound.Play( "sounds/player-dead-8bit.sound", CarBody.WorldPosition );
-		LobbyManager.DeadPlayerCount++;
+		LobbyManager.ChangeDeadPlayerCount( +1 );
 
 		// HighscoreManager.ResetScore();
 
 		if ( LobbyManager.DeadPlayerCount >= LobbyManager.ConnectedPlayers.Count )
 		{
 			DeathVignette();
-			HighscoreManager.WriteToLeaderboard();
+			HighscoreManager.WriteToLeaderboard( LobbyManager.ConnectedPlayers.Count );
 			SceneLoader.SceneLoadOptions.SetScene( SceneLoader.LobbyScene );
 			SceneLoader.StartCountdown( 0, 5 );
 		}
@@ -121,10 +121,19 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 
 	protected override void OnUpdate()
 	{
-		if ( Network.IsProxy ) { return; } // Move Laser
+
+		if ( Network.IsProxy )
+		{
+			Ray ProxyRay = new Ray( Muzzle.WorldPosition, Turret.WorldRotation.Backward );
+			SceneTraceResult ProxyTrace = Scene.Trace.Sphere( 25f, ProxyRay, MainCamera.ZFar )
+				.WithoutTags( "player", "dead" )
+				.IgnoreGameObjectHierarchy( GameObject )
+				.Run();
+			LaserBeam.TargetPosition = ProxyTrace.EndPosition;
+			return; 
+		} // Move Laser
 
 		// Wo man hinaimed
-
 		Ray TurretRay = new Ray( MainCamera.WorldPosition + MainCamera.WorldRotation.Forward * 250, MainCamera.WorldRotation.Forward );
 		SightlineTrace = Scene.Trace.Sphere( 25f, TurretRay, MainCamera.ZFar )
 			.WithoutTags("player", "dead")
@@ -139,6 +148,9 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 		Turret.WorldRotation = Rotation.LookAt( MainCamera.WorldRotation.Backward, CarBody.WorldRotation.Up );
 
 		// if ( HealthSystem.CurrentHealth <= 0 ) { return; }
+
+		// AB HIER NUR WENN LEBENDIG
+		if ( HealthSystem.IsDead ) { return; }
 
 		if ( SightlineTrace.Hit && SightlineTrace.GameObject.Tags.Has("enemy") && !SightlineTrace.GameObject.Tags.Has("dead"))
 		{

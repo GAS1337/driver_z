@@ -86,6 +86,7 @@
             "Gravity": true,
             "GravityScale": 0.75999975,
             "ImpactDamage": 0,
+            "InertiaScale": 1,
             "LinearDamping": 0,
             "Locking": {
               "X": false,
@@ -167,7 +168,7 @@
             "Scale": "1,1,1",
             "Tags": "",
             "Enabled": true,
-            "NetworkMode": 2,
+            "NetworkMode": 1,
             "NetworkFlags": 0,
             "NetworkOrphaned": 0,
             "NetworkTransmit": true,
@@ -180,11 +181,15 @@
                 "Flags": 0,
                 "BodyGroups": 18446744073709551615,
                 "CreateAttachments": false,
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "MaterialGroup": null,
                 "MaterialOverride": null,
                 "Materials": null,
-                "Model": "models/tower defense kit/weapon-ammo-bullet.vmdl",
+                "Model": {
+                  "Id": "e730be49-88cb-4f77-a164-613e0590bf92",
+                  "Path": "models/tower defense kit/weapon-ammo-bullet.vmdl"
+                },
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -274,6 +279,11 @@
                         }
                       ]
                     },
+                    "AngularVelocity": {
+                      "X": 0,
+                      "Y": 0,
+                      "Z": 0
+                    },
                     "ApplyAlpha": false,
                     "ApplyColor": true,
                     "ApplyRotation": false,
@@ -309,11 +319,15 @@
                       "ConstantA": "109.5349,25.47323,25.47323,1",
                       "ConstantB": "0.60441,0.63721,0.14522,1"
                     },
+                    "InitialPitch": 0,
+                    "InitialRoll": 0,
+                    "InitialScale": 1,
                     "InitialVelocity": {
                       "X": 0,
                       "Y": 0,
                       "Z": -1
                     },
+                    "InitialYaw": 0,
                     "Lifetime": {
                       "Type": "Range",
                       "Evaluation": "Seed",
@@ -373,6 +387,7 @@
                         }
                       ]
                     },
+                    "SequenceFitToLifetime": false,
                     "SequenceId": 0,
                     "SequenceSpeed": 1,
                     "SequenceTime": 1,
@@ -403,6 +418,7 @@
                     "__version": 2,
                     "Additive": false,
                     "Alignment": "LookAtCamera",
+                    "ApparentSizeFade": "0 0",
                     "BlurAmount": 0.5,
                     "BlurOpacity": 0.91,
                     "BlurSpacing": 0.73,
@@ -414,6 +430,7 @@
                     "LeadingTrail": true,
                     "Lighting": false,
                     "MotionBlur": false,
+                    "NormalTexture": null,
                     "OnComponentDestroy": null,
                     "OnComponentDisabled": null,
                     "OnComponentEnabled": null,
@@ -422,6 +439,8 @@
                     "OnComponentUpdate": null,
                     "Opaque": false,
                     "PlaybackSpeed": 1,
+                    "Refraction": false,
+                    "RefractionStrength": 8,
                     "RenderOptions": {
                       "GameLayer": true,
                       "OverlayLayer": false,
@@ -446,7 +465,10 @@
                             "LoopEnd": -1,
                             "Frames": [
                               {
-                                "Texture": "textures/shapes/splotch1.vtex",
+                                "Texture": {
+                                  "Id": "33b4559e-f2d1-477a-8332-4acc5bffb04d",
+                                  "Path": "textures/shapes/splotch1.vtex"
+                                },
                                 "BroadcastMessages": []
                               }
                             ]
@@ -457,7 +479,11 @@
                       "compiled": null
                     },
                     "StartingAnimationName": "Default",
-                    "TextureFilter": "Bilinear"
+                    "StretchFadeIn": 0,
+                    "StretchLengthLimits": "0,2000",
+                    "StretchTime": 0.1,
+                    "TextureFilter": "Bilinear",
+                    "VelocityStretch": false
                   },
                   {
                     "__type": "Sandbox.ParticleSphereEmitter",
@@ -469,7 +495,10 @@
                     "DestroyOnEnd": true,
                     "DistanceBias": "1,1,1",
                     "Duration": 3,
+                    "LocalDirection": false,
                     "Loop": false,
+                    "MinimumRadius": 0,
+                    "NormalizeBias": false,
                     "OnComponentDestroy": null,
                     "OnComponentDisabled": null,
                     "OnComponentEnabled": null,
@@ -478,6 +507,7 @@
                     "OnComponentUpdate": null,
                     "OnEdge": false,
                     "OneSidedAxes": "None",
+                    "RadialVelocity": 0,
                     "Radius": 10,
                     "Rate": 0,
                     "RateOverDistance": 0,
@@ -544,6 +574,11 @@
                         }
                       ]
                     },
+                    "AngularVelocity": {
+                      "X": 0,
+                      "Y": 0,
+                      "Z": 0
+                    },
                     "ApplyAlpha": true,
                     "ApplyColor": true,
                     "ApplyRotation": true,
@@ -579,11 +614,15 @@
                       "ConstantA": "0.18317,0.18317,0.18317,1",
                       "ConstantB": "1,1,1,1"
                     },
+                    "InitialPitch": 0,
+                    "InitialRoll": 0,
+                    "InitialScale": 1,
                     "InitialVelocity": {
                       "X": 0,
                       "Y": 0,
                       "Z": 0
                     },
+                    "InitialYaw": 0,
                     "Lifetime": {
                       "Type": "Range",
                       "Evaluation": "Seed",
@@ -611,6 +650,7 @@
                     "PushStrength": 0,
                     "Roll": 0,
                     "Scale": 800,
+                    "SequenceFitToLifetime": false,
                     "SequenceId": 0,
                     "SequenceSpeed": 0.5,
                     "SequenceTime": 1,
@@ -637,6 +677,7 @@
                     "__version": 2,
                     "Additive": false,
                     "Alignment": "LookAtCamera",
+                    "ApparentSizeFade": "0 0",
                     "BlurAmount": 0.5,
                     "BlurOpacity": 0.91,
                     "BlurSpacing": 0.73,
@@ -648,6 +689,7 @@
                     "LeadingTrail": true,
                     "Lighting": false,
                     "MotionBlur": false,
+                    "NormalTexture": null,
                     "OnComponentDestroy": null,
                     "OnComponentDisabled": null,
                     "OnComponentEnabled": null,
@@ -656,6 +698,8 @@
                     "OnComponentUpdate": null,
                     "Opaque": false,
                     "PlaybackSpeed": 1,
+                    "Refraction": false,
+                    "RefractionStrength": 8,
                     "RenderOptions": {
                       "GameLayer": true,
                       "OverlayLayer": false,
@@ -680,7 +724,10 @@
                             "LoopEnd": -1,
                             "Frames": [
                               {
-                                "Texture": "textures/particles/smoke/smoke_loop_a.vtex",
+                                "Texture": {
+                                  "Id": "efde0367-4120-44af-851c-c8df4a2d9269",
+                                  "Path": "textures/particles/smoke/smoke_loop_a.vtex"
+                                },
                                 "BroadcastMessages": []
                               }
                             ]
@@ -691,7 +738,11 @@
                       "compiled": null
                     },
                     "StartingAnimationName": "Default",
-                    "TextureFilter": "Bilinear"
+                    "StretchFadeIn": 0,
+                    "StretchLengthLimits": "0,2000",
+                    "StretchTime": 0.1,
+                    "TextureFilter": "Bilinear",
+                    "VelocityStretch": false
                   },
                   {
                     "__type": "Sandbox.ParticleSphereEmitter",
@@ -703,7 +754,10 @@
                     "DestroyOnEnd": false,
                     "DistanceBias": "1,1,1",
                     "Duration": 5,
+                    "LocalDirection": false,
                     "Loop": false,
+                    "MinimumRadius": 0,
+                    "NormalizeBias": false,
                     "OnComponentDestroy": null,
                     "OnComponentDisabled": null,
                     "OnComponentEnabled": null,
@@ -712,6 +766,7 @@
                     "OnComponentUpdate": null,
                     "OnEdge": false,
                     "OneSidedAxes": "None",
+                    "RadialVelocity": 0,
                     "Radius": 1,
                     "Rate": 0,
                     "RateOverDistance": 0,
@@ -788,6 +843,11 @@
                         }
                       ]
                     },
+                    "AngularVelocity": {
+                      "X": 0,
+                      "Y": 0,
+                      "Z": 0
+                    },
                     "ApplyAlpha": true,
                     "ApplyColor": true,
                     "ApplyRotation": true,
@@ -823,11 +883,15 @@
                       "ConstantA": "115,115,115,1",
                       "ConstantB": "5,5,5,1"
                     },
+                    "InitialPitch": 0,
+                    "InitialRoll": 0,
+                    "InitialScale": 1,
                     "InitialVelocity": {
                       "X": 0,
                       "Y": 0,
                       "Z": 300
                     },
+                    "InitialYaw": 0,
                     "Lifetime": {
                       "Type": "Range",
                       "Evaluation": "Seed",
@@ -907,6 +971,7 @@
                         }
                       ]
                     },
+                    "SequenceFitToLifetime": false,
                     "SequenceId": {
                       "Type": "Range",
                       "Evaluation": "Life",
@@ -941,6 +1006,7 @@
                     "__version": 2,
                     "Additive": false,
                     "Alignment": "LookAtCamera",
+                    "ApparentSizeFade": "0 0",
                     "BlurAmount": 0.5,
                     "BlurOpacity": 0.91,
                     "BlurSpacing": 0.73,
@@ -952,6 +1018,7 @@
                     "LeadingTrail": true,
                     "Lighting": false,
                     "MotionBlur": false,
+                    "NormalTexture": null,
                     "OnComponentDestroy": null,
                     "OnComponentDisabled": null,
                     "OnComponentEnabled": null,
@@ -960,6 +1027,8 @@
                     "OnComponentUpdate": null,
                     "Opaque": false,
                     "PlaybackSpeed": 1,
+                    "Refraction": false,
+                    "RefractionStrength": 8,
                     "RenderOptions": {
                       "GameLayer": true,
                       "OverlayLayer": false,
@@ -984,7 +1053,10 @@
                             "LoopEnd": -1,
                             "Frames": [
                               {
-                                "Texture": "materials/particles/explosion/explosion08.vtex",
+                                "Texture": {
+                                  "Id": "97f479ae-0095-4855-add5-a0ac822765c7",
+                                  "Path": "materials/particles/explosion/explosion08.vtex"
+                                },
                                 "BroadcastMessages": []
                               }
                             ]
@@ -995,7 +1067,11 @@
                       "compiled": null
                     },
                     "StartingAnimationName": "Default",
-                    "TextureFilter": "Bilinear"
+                    "StretchFadeIn": 0,
+                    "StretchLengthLimits": "0,2000",
+                    "StretchTime": 0.1,
+                    "TextureFilter": "Bilinear",
+                    "VelocityStretch": false
                   },
                   {
                     "__type": "Sandbox.ParticleSphereEmitter",
@@ -1007,7 +1083,10 @@
                     "DestroyOnEnd": false,
                     "DistanceBias": "1,1,1",
                     "Duration": 0.3,
+                    "LocalDirection": false,
                     "Loop": false,
+                    "MinimumRadius": 0,
+                    "NormalizeBias": false,
                     "OnComponentDestroy": null,
                     "OnComponentDisabled": null,
                     "OnComponentEnabled": null,
@@ -1016,6 +1095,7 @@
                     "OnComponentUpdate": null,
                     "OnEdge": false,
                     "OneSidedAxes": "None",
+                    "RadialVelocity": 0,
                     "Radius": 0,
                     "Rate": 1,
                     "RateOverDistance": 0,
@@ -1036,7 +1116,7 @@
             "Scale": "1,1,1",
             "Tags": "particles",
             "Enabled": true,
-            "NetworkMode": 2,
+            "NetworkMode": 1,
             "NetworkFlags": 0,
             "NetworkOrphaned": 0,
             "NetworkTransmit": true,
@@ -1084,6 +1164,11 @@
                     }
                   ]
                 },
+                "AngularVelocity": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                },
                 "ApplyAlpha": true,
                 "ApplyColor": true,
                 "ApplyRotation": true,
@@ -1119,11 +1204,15 @@
                   "ConstantA": "0.18317,0.18317,0.18317,1",
                   "ConstantB": "1,0.70698,0.41395,1"
                 },
+                "InitialPitch": 0,
+                "InitialRoll": 0,
+                "InitialScale": 1,
                 "InitialVelocity": {
                   "X": 0,
                   "Y": 0,
                   "Z": 0
                 },
+                "InitialYaw": 0,
                 "Lifetime": {
                   "Type": "Range",
                   "Evaluation": "Seed",
@@ -1155,6 +1244,7 @@
                   "Evaluation": "Seed",
                   "Constants": "15,20,0,0"
                 },
+                "SequenceFitToLifetime": false,
                 "SequenceId": 0,
                 "SequenceSpeed": 0.5,
                 "SequenceTime": 1,
@@ -1185,6 +1275,7 @@
                 "__version": 2,
                 "Additive": false,
                 "Alignment": "LookAtCamera",
+                "ApparentSizeFade": "0 0",
                 "BlurAmount": 0.5,
                 "BlurOpacity": 0.91,
                 "BlurSpacing": 0.73,
@@ -1196,6 +1287,7 @@
                 "LeadingTrail": true,
                 "Lighting": false,
                 "MotionBlur": false,
+                "NormalTexture": null,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -1204,6 +1296,8 @@
                 "OnComponentUpdate": null,
                 "Opaque": false,
                 "PlaybackSpeed": 1,
+                "Refraction": false,
+                "RefractionStrength": 8,
                 "RenderOptions": {
                   "GameLayer": true,
                   "OverlayLayer": false,
@@ -1228,7 +1322,10 @@
                         "LoopEnd": -1,
                         "Frames": [
                           {
-                            "Texture": "textures/particles/smoke/smoke_loop_a.vtex",
+                            "Texture": {
+                              "Id": "efde0367-4120-44af-851c-c8df4a2d9269",
+                              "Path": "textures/particles/smoke/smoke_loop_a.vtex"
+                            },
                             "BroadcastMessages": []
                           }
                         ]
@@ -1239,7 +1336,11 @@
                   "compiled": null
                 },
                 "StartingAnimationName": "Default",
-                "TextureFilter": "Bilinear"
+                "StretchFadeIn": 0,
+                "StretchLengthLimits": "0,2000",
+                "StretchTime": 0.1,
+                "TextureFilter": "Bilinear",
+                "VelocityStretch": false
               },
               {
                 "__type": "Sandbox.ParticleSphereEmitter",
@@ -1251,7 +1352,10 @@
                 "DestroyOnEnd": false,
                 "DistanceBias": "1,1,1",
                 "Duration": 5,
+                "LocalDirection": false,
                 "Loop": true,
+                "MinimumRadius": 0,
+                "NormalizeBias": false,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -1260,6 +1364,7 @@
                 "OnComponentUpdate": null,
                 "OnEdge": false,
                 "OneSidedAxes": "None",
+                "RadialVelocity": 0,
                 "Radius": 15.833333,
                 "Rate": 10,
                 "RateOverDistance": 0,
@@ -1278,7 +1383,7 @@
             "Scale": "1,1,1",
             "Tags": "particles",
             "Enabled": true,
-            "NetworkMode": 2,
+            "NetworkMode": 1,
             "NetworkFlags": 0,
             "NetworkOrphaned": 0,
             "NetworkTransmit": true,
@@ -1326,6 +1431,11 @@
                     }
                   ]
                 },
+                "AngularVelocity": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                },
                 "ApplyAlpha": true,
                 "ApplyColor": true,
                 "ApplyRotation": false,
@@ -1361,11 +1471,15 @@
                   "ConstantA": "0.98515,0.92604,0,1",
                   "ConstantB": "1,0.22,0,1"
                 },
+                "InitialPitch": 0,
+                "InitialRoll": 0,
+                "InitialScale": 1,
                 "InitialVelocity": {
                   "X": 0,
                   "Y": 0,
                   "Z": 0
                 },
+                "InitialYaw": 0,
                 "Lifetime": {
                   "Type": "Range",
                   "Evaluation": "Seed",
@@ -1424,6 +1538,7 @@
                     }
                   ]
                 },
+                "SequenceFitToLifetime": false,
                 "SequenceId": 0,
                 "SequenceSpeed": 1,
                 "SequenceTime": 1,
@@ -1454,6 +1569,7 @@
                 "__version": 2,
                 "Additive": false,
                 "Alignment": "LookAtCamera",
+                "ApparentSizeFade": "0 0",
                 "BlurAmount": 0.5,
                 "BlurOpacity": 0.91,
                 "BlurSpacing": 0.73,
@@ -1465,6 +1581,7 @@
                 "LeadingTrail": true,
                 "Lighting": false,
                 "MotionBlur": false,
+                "NormalTexture": null,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -1473,6 +1590,8 @@
                 "OnComponentUpdate": null,
                 "Opaque": false,
                 "PlaybackSpeed": 1,
+                "Refraction": false,
+                "RefractionStrength": 8,
                 "RenderOptions": {
                   "GameLayer": true,
                   "OverlayLayer": false,
@@ -1497,7 +1616,10 @@
                         "LoopEnd": -1,
                         "Frames": [
                           {
-                            "Texture": "textures/shapes/square1.vtex",
+                            "Texture": {
+                              "Id": "6d321228-de2b-4597-b669-e8d19f5846cf",
+                              "Path": "textures/shapes/square1.vtex"
+                            },
                             "BroadcastMessages": []
                           }
                         ]
@@ -1508,7 +1630,11 @@
                   "compiled": null
                 },
                 "StartingAnimationName": "Default",
-                "TextureFilter": "Bilinear"
+                "StretchFadeIn": 0,
+                "StretchLengthLimits": "0,2000",
+                "StretchTime": 0.1,
+                "TextureFilter": "Bilinear",
+                "VelocityStretch": false
               },
               {
                 "__type": "Sandbox.ParticleConeEmitter",
@@ -1546,6 +1672,7 @@
     ],
     "__properties": {
       "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
       "TimeScale": 1,
       "WantsSystemScene": true,
       "Metadata": {},
@@ -1558,7 +1685,11 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
-        "ExcludedBodies": "",
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
         "IncludedBodies": "",
         "DeferGeneration": false,
         "CustomBounds": false

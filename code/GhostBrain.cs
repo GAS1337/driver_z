@@ -98,7 +98,7 @@ public sealed class GhostBrain : Component, HealthSystem.IHealthEvent
 		float minDistanceSq = float.MaxValue;
 		foreach (GameObject player in LobbyManager.ConnectedPlayers.Values )
 		{
-			if ( !player.IsValid() ) return;
+			if ( !player.IsValid() || player.GetComponent<HealthSystem>().IsDead ) return;
 			float distSq = WorldPosition.DistanceSquared( player.GetComponent<RotationControl>().CarBody.WorldPosition );
 			// Log.Info( player.Name + " is " + distSq + " far away" ); 
 			
@@ -244,6 +244,7 @@ public sealed class GhostBrain : Component, HealthSystem.IHealthEvent
 		}
 
 		GameObject newBall = GhostBall.Clone( WorldPosition );
+		// newBall.NetworkSpawn();
 		Rigidbody newBody = newBall.GetComponent<Rigidbody>();
 		// newBody.Velocity = Vector3.Down * 100;
 
@@ -266,7 +267,6 @@ public sealed class GhostBrain : Component, HealthSystem.IHealthEvent
 			//Apply Velocity
 			newBody.Velocity = solutionVelocity;
 		}
-		if ( !IsProxy ) newBall.NetworkSpawn();
 	}
 
 	public async Task AnimateHit()

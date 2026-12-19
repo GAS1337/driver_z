@@ -21,6 +21,7 @@ public sealed class HealthSystem : Component, HealthSystem.IHealthEvent
 	HighscoreManager HighscoreManager;
 
 	public float CurrentHealth;
+	public bool IsDead => CurrentHealth <= 0;
 
 	TimeSince TimeSinceLastDamage;
 	Random Random;

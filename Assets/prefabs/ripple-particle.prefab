@@ -293,7 +293,7 @@
                 "CacheToDisk": true,
                 "FormatOverride": null
               },
-              "compiled": null
+              "compiled": "textures/generated/imagefile/2036b6cb305480fb.vtex"
             },
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
@@ -340,14 +340,19 @@
                   }
                 ]
               },
-              "CurveB": {
-                "rangex": "0,0",
-                "rangey": "0,0"
-              }
+              "CurveB": [
+                {
+                  "x": 0.5,
+                  "y": 0.5,
+                  "in": 0,
+                  "out": 0,
+                  "mode": "Mirrored"
+                }
+              ]
             },
             "RenderOptions": {
               "GameLayer": true,
-              "OverlayLayer": true,
+              "OverlayLayer": false,
               "BloomLayer": false,
               "AfterUILayer": false
             },
@@ -433,7 +438,7 @@
             "Delay": 0,
             "DestroyOnEnd": true,
             "DistanceBias": "1,1,1",
-            "Duration": 2,
+            "Duration": 1,
             "LocalDirection": false,
             "Loop": false,
             "MinimumRadius": 0,

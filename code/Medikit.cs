@@ -7,7 +7,7 @@ public sealed class Medikit : Component, Component.ITriggerListener
 
 	SceneTraceResult GroundTrace;
 
-	int id = 0;
+	[Sync] bool IsUsed { get; set; } = false;
 	Vector3 MittelPunkt;
 	float SchwebeDistance = 50;
 	float SchwebeFrequenz = 1f;
@@ -42,13 +42,12 @@ public sealed class Medikit : Component, Component.ITriggerListener
 
 	public void OnTriggerEnter( GameObject other )
 	{
-		if ( !other.Tags.Has( "player" ) ) return;
-		id++;
-		if ( id > 1 ) return;
+		if ( !other.Tags.Has( "player" ) || IsUsed ) return;
 		Log.Info( $"Collided with {other.Name}" );
 		
 		if ( other.GetComponentInParent<HealthSystem>().CurrentHealth < other.GetComponentInParent<HealthSystem>().SetHealth )
 		{
+			IsUsed = true;
 			other.GetComponentInParent<HealthSystem>().Damage( -HealAmount, false );
 			Sound.Play( "sounds/medikitsound.sound", WorldPosition );
 			GameObject.Parent.Network.TakeOwnership();

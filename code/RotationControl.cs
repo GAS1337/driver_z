@@ -49,13 +49,13 @@ public sealed class RotationControl : Component
 	{
 		if ( Network.IsProxy ) { return; }
 
-		/*
-		if ( HealthSystem.CurrentHealth <= 0 )
+		if ( HealthSystem.IsDead )
 		{
 			Log.Info( "RotationControl: Car destroyed" );
 			IsGrounded = true; 
 			return; 
-		}*/
+		}
+
 		Line VelLine = new Line( CarBody.WorldPosition + Vector3.Up * 100, CarBody.WorldPosition + CarBody.Velocity * 0.25f + Vector3.Up * 100 );
 		// DebugOverlay.Line( VelLine );
 		if ( LogSpeed )

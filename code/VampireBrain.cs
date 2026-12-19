@@ -99,7 +99,7 @@ public sealed class VampireBrain : Component, HealthSystem.IHealthEvent
 		float minDistanceSq = float.MaxValue;
 		foreach ( GameObject player in LobbyManager.ConnectedPlayers.Values )
 		{
-			if ( !player.IsValid() ) return;
+			if ( !player.IsValid() || player.GetComponent<HealthSystem>().IsDead ) return;
 			float distSq = WorldPosition.DistanceSquared( player.GetComponent<RotationControl>().CarBody.WorldPosition );
 			//Log.Info( player.Name + " is " + distSq + " far away" );
 

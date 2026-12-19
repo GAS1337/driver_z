@@ -6,7 +6,7 @@
   "Ident": "graveyard_gunners",
   "Schema": 1,
   "IncludeSourceFiles": false,
-  "Resources": "sprites/*.svg\nsprites/font/*.otf\nsprites/*.png\nsounds/blitz/thunderclap.sound\nsounds/vampire/vampire-idle.sound\nsounds/zombie-dies.sound\nsounds/player-dead-8bit.sound\nsounds/vampire/vampire-death.sound\nsounds/falling-game-character.sound\nsounds/bullet-impact-flesh.sound\nsounds/spawner-dies.sound\nsounds/mediumexplosion.sound\nsounds/grenadelauncher.sound\nsounds/medikitsound.sound",
+  "Resources": "sprites/*.svg\nsprites/font/*.otf\nsprites/*.png\nsounds/blitz/thunderclap.sound\nsounds/vampire/vampire-idle.sound\nsounds/zombie-dies.sound\nsounds/player-dead-8bit.sound\nsounds/vampire/vampire-death.sound\nsounds/falling-game-character.sound\nsounds/bullet-impact-flesh.sound\nsounds/spawner-dies.sound\nsounds/mediumexplosion.sound\nsounds/grenadelauncher.sound\nsounds/medikitsound.sound\nsounds/whaa.sound\nsounds/bullet-ricochet.sound",
   "PublishUsedAssetsOnly": true,
   "PackageReferences": [],
   "EditorReferences": null,
@@ -46,6 +46,7 @@
       "Racing",
       "Shooter"
     ],
-    "WorkshopId": 3855887080
+    "WorkshopId": 3855887080,
+    "AllowAddons": false
   }
 }
