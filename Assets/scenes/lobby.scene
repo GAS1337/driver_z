@@ -13556,7 +13556,7 @@
           "OnComponentUpdate": null,
           "Opacity": 1,
           "Scale": 1,
-          "ScaleStrategy": "FollowDesktopScaling",
+          "ScaleStrategy": "ConsistentHeight",
           "TargetCamera": {
             "_type": "component",
             "component_id": "14f4ef9f-0f30-42ca-b42d-17f7e16c581f",

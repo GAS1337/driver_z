@@ -1,371 +1,472 @@
 HUD {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     font-family: Poppins;
     font-size: 24px;
-    text-stroke: 10px black;
-
-    > .vitals {
+    pointer-events: none;
+    // =========================================================
+    // Center: Crosshair & Hitmarker
+    // =========================================================
+    .crosshair-container {
         position: absolute;
-        bottom: 10%;
-        right: auto;
-        left: 10%;
-        font-size: 64px;
-        flex-direction: column;
-        align-items: flex-end;
-        font-weight: bold;
-        color: grey;
-    }
-
-
-    .health-dial-almost {
-        position: absolute;
-        left: -1.5%;
-        bottom: -12%;
-        width: 36vw;
-        height: 25vw;
-        background-image: url( "sprites/health-dial-almost.svg" );
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-
-        &.low-health {
-            animation: shake-tacho-animation 0.4s ease-in-out;
-            animation-iteration-count: infinite;
-        }
-
-        &.super-low-health {
-            animation: shake-tacho-animation 0.1s ease-in-out;
-            animation-iteration-count: infinite;
-        }
-    }
-
-    .health-needle {
-        position: absolute;
-        // Setzt die Nadel horizontal genau in die Mitte
-        left: 3.5%;
-        bottom: -15%;
-        // Dimensionen deiner Nadel
-        height: 28vw;
-        width: 17vw;
-        // Verschiebt die Nadel um die Hälfte ihrer eigenen Breite nach links, damit sie perfekt zentriert ist.
-        // Zudem wird sie um ihre eigene Länge (100%) nach oben verschoben, damit ihr unteres Ende auf dem Drehpunkt liegt.
-        transition: transform 0.3s ease-out;
-        // WICHTIG: Definiert den Drehpunkt für das C#-Skript.
-        // bottom center sorgt dafür, dass sich die Nadel am unteren Ende dreht.
-        background-image: url( "sprites/health-needle.svg" );
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-
-        &.damaged {
-            animation: shake-needle-animation 0.2s ease-in-out;
-        }
-    }
-
-    .ammocount {
-        position: absolute;
-        bottom: 2%;
-        left: 21.5%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 56px;
+        height: 56px;
         display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        font-weight: bold;
-        font-size: 3vw;
-        color: orange;
+        justify-content: center;
+        align-items: center;
 
-        &.used {
-            animation: rocket-grow-animation 0.2s;
-            animation-iteration-count: 1;
-        }
-    }
-
-
-    > .score {
-        position: absolute;
-        top: 4.5%;
-        right: 0.5%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        font-weight: bold;
-        color: white;
-
-
-        &.center {
-            animation: score-center 1s forwards;
-            animation-iteration-count: 1;
-        }
-
-        .gained-score {
+        .crosshair {
             position: absolute;
-            font-family: Digit Tech 7;
-            font-size: 2vw;
-            color: #4cff00; // Optional: Grün für gewonnene Punkte
-            pointer-events: none; // Damit es nicht mit der Maus interagiert
-            z-index: 2;
-            // Die Animation: 0.6 Sekunden lang, wird am Ende langsamer (ease-out)
-            // 'both' sorgt dafür, dass das Element am Ende unsichtbar bleibt und die Animation von Anfang an angewendet wird
-            animation: score-fall 2s ease-out forwards;
-        }
-
-        .current-score {
-            font-family: Digit Tech 7;
-            font-size: 4vw;
-        }
-
-        .multiplier {
-            transform-origin: right;
-            font-size: 70px;
-            font-style: italic;
-            transition: transform 0.1s ease-out, color 0.1s linear;
-            margin-top: -45px;
-        }
-    }
-
-    > .timer {
-        position: absolute;
-        left: 47%;
-        top: 0%;
-        display: flex;
-        font-family: Digit Tech 7;
-        flex-direction: column;
-        align-items: flex-start;
-        font-weight: bold;
-        color: darkgray;
-        font-size: 2.5vw;
-
-        .timer-house {
-            position: absolute;
-            left: -123%;
-            top: -200%;
-            width: 26vw;
-            height: 19vw;
-            background-image: url( "sprites/timer-house.svg" );
+            inset: 0;
+            background-image: url("sprites/crosshair.png");
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
+
+            &.on-target {
+                background-image: url("sprites/crosshair-enemy.png");
+            }
         }
 
-        p {
+        .hitmarker {
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            &.active {
+                background-image: url("sprites/crosshair-hitmarker.png");
+            }
+        }
+    }
+    // =========================================================
+    // Top Center: Timer + House (gekoppelt als ein Widget)
+    // =========================================================
+    .hud-top-center {
+        position: absolute;
+        top: -110px;
+        left: 50%;
+        transform: translateX(-50%);
+
+        .timer-widget {
+            position: relative;
+            width: 365px;
+            height: 365px;
             display: flex;
-            align-items: center; // Richtet Zahlen und Doppelpunkt vertikal mittig aus
-        }
+            justify-content: center;
+            align-items: center;
 
-        .separator {
-            font-family: 'Poppins', sans-serif; // Überschreibt die Schriftart nur für den Doppelpunkt
-            padding: 0 4px; // Optional: Fügt minimalen Abstand links/rechts hinzu, falls nötig
-        }
-    }
+            .timer-house {
+                position: absolute;
+                inset: -50px;
+                transform: translate(0px, -15px);
+                background-image: url("sprites/timer-house.svg");
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+            }
 
-    .crosshair {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 3vw; // Breite des Fadenkreuzes
-        height: 3vw; // Höhe des Fadenkreuzes
-        background-image: url( "sprites/crosshair.png" );
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
+            .timer-display {
+                position: relative;
+                margin-bottom: 65px;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                font-family: Digit Tech 7;
+                font-variant-numeric: tabular-nums;
+                font-weight: bold;
+                font-size: 48px;
+                color: darkgray;
+                text-stroke: 6px black;
 
-        &.on-target {
-            background-image: url( "sprites/crosshair-enemy.png" );
-        }
-
-        &.on-shot {
-            animation: crosshair-shot 0.1s ease-out;
-            animation-iteration-count: 1;
-        }
-    }
-
-    .hitmarker {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 2vw; // Breite des Fadenkreuzes
-        height: 2vw; // Höhe des Fadenkreuzes
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-
-        &.active {
-            background-image: url( "sprites/crosshair-hitmarker.png" );
+                .separator {
+                    font-family: Poppins;
+                    padding: 0 4px;
+                }
+            }
         }
     }
-
-    .multiplier-dial {
+    // =========================================================
+    // Top Right: Multiplier Dial + Score Cluster
+    // =========================================================
+    .hud-top-right {
         position: absolute;
-        right: -5%;
-        top: 1%;
-        width: 28vw;
-        height: 19vw;
-        background-image: url( "sprites/multiplier-dial-semi-score.svg" );
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
+        top: 12px;
+        right: 16px;
 
-        &.on-fire {
-            animation: shake-tacho-animation 0.1s ease-in-out;
-            animation-iteration-count: infinite;
+        .score-cluster {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+
+            .multiplier-dial {
+                position: relative;
+                width: 490px;
+                height: 364px;
+                margin-right: -105px;
+                background-image: url("sprites/multiplier-dial-semi-score.svg");
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+
+                &.on-fire {
+                    animation: shake-tacho-animation 0.1s ease-in-out infinite;
+                }
+
+                .multiplier-needle {
+                    position: absolute;
+                    left: 22.5%;
+                    bottom: 33.5%;
+                    width: 270px;
+                    height: 270px;
+                    transition: transform 0.1s ease-out;
+                    background-image: url("sprites/rechteck.svg");
+                    background-size: contain;
+                    background-repeat: no-repeat;
+                    background-position: center;
+                }
+            }
+
+            .score-panel {
+                position: absolute;
+                top: 2px;
+                right: 0px;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                font-weight: bold;
+                color: white;
+                transition: opacity 0.3s ease-out;
+
+                &.hidden {
+                    opacity: 0;
+                }
+
+                .current-score {
+                    font-family: Digit Tech 7;
+                    font-variant-numeric: tabular-nums;
+                    font-size: 76px;
+                    text-stroke: 8px black;
+                }
+
+                .gained-score {
+                    position: absolute;
+                    top: 12px;
+                    font-family: Digit Tech 7;
+                    font-size: 38px;
+                    color: #4cff00;
+                    text-stroke: 5px black;
+                    pointer-events: none;
+                    z-index: 2;
+                    animation: score-fly-to-score 0.85s ease-in-out forwards;
+                }
+            }
         }
     }
-
-    .multiplier-needle {
+    // =========================================================
+    // Bottom Left: Health Gauge (Dial + Needle) + Ammo
+    // =========================================================
+    .hud-bottom-left {
         position: absolute;
-        // Setzt die Nadel horizontal genau in die Mitte
-        left: 22.5%;
-        bottom: 33.5%;
-        // Dimensionen deiner Nadel
-        height: 15vw;
-        width: 15vw;
-        // Verschiebt die Nadel um die Hälfte ihrer eigenen Breite nach links, damit sie perfekt zentriert ist.
-        // Zudem wird sie um ihre eigene Länge (100%) nach oben verschoben, damit ihr unteres Ende auf dem Drehpunkt liegt.
-        transition: transform 0.1s ease-out;
-        // WICHTIG: Definiert den Drehpunkt für das C#-Skript.
-        // bottom center sorgt dafür, dass sich die Nadel am unteren Ende dreht.
-        background-image: url( "sprites/rechteck.svg" );
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
+        bottom: 0;
+        left: 0;
+
+        .health-cluster {
+            position: relative;
+            width: 660px;
+            height: 480px;
+            transform-origin: 30% 75%;
+            filter-tint: white;
+
+            &.damaged-a {
+                animation: hud-damage-hit-a 0.25s ease-out;
+            }
+
+            &.damaged-b {
+                animation: hud-damage-hit-b 0.25s ease-out;
+            }
+
+            .health-gauge {
+                position: absolute;
+                left: -28px;
+                bottom: -130px;
+                width: 648px;
+                height: 480px;
+
+                .health-dial {
+                    position: absolute;
+                    inset: 0;
+                    background-image: url("sprites/health-dial-almost.svg");
+                    background-size: contain;
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    filter-tint: white;
+
+                    &.low-health {
+                        animation: low-health-pulse 0.5s ease-in-out infinite;
+                    }
+
+                    &.super-low-health {
+                        animation: super-low-health-pulse 0.25s ease-in-out infinite;
+                    }
+                }
+
+                .health-needle {
+                    position: absolute;
+                    left: 80px;
+                    bottom: 77px;
+                    width: 326px;
+                    height: 326px;
+                    transition: transform 0.3s ease-out;
+                    background-image: url("sprites/health-needle.svg");
+                    background-size: contain;
+                    background-repeat: no-repeat;
+                    background-position: center;
+
+                    &.damaged {
+                        animation: shake-needle-animation 0.2s ease-in-out;
+                    }
+                }
+            }
+
+            .ammocount {
+                position: absolute;
+                left: 400px;
+                bottom: 24px;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                font-weight: bold;
+                font-size: 56px;
+                color: orange;
+                text-stroke: 6px black;
+
+                p.used {
+                    animation: rocket-grow-animation 0.2s ease-out 1;
+                }
+            }
+        }
+    }
+    // =========================================================
+    // Game Over Overlay (auf allen Aspect Ratios mittig)
+    // =========================================================
+    .game-over-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        z-index: 10;
+
+        .game-over-title {
+            font-size: 96px;
+            font-weight: bold;
+            font-style: italic;
+            color: #ff2a2a;
+            text-stroke: 10px black;
+            animation: game-over-pop 0.6s ease-out forwards;
+        }
+
+        .game-over-score {
+            font-family: Digit Tech 7;
+            font-variant-numeric: tabular-nums;
+            font-size: 84px;
+            font-weight: bold;
+            color: white;
+            text-stroke: 8px black;
+            animation: game-over-pop 0.8s ease-out forwards;
+        }
     }
 }
 
-@keyframes hitmarker-fade {
-    0% {
-        opacity: 1;
-    }
+@keyframes score-fly-to-score {
+	0% {
+		opacity: 0;
+		transform: translate(-31vw, 45vh) scale(1);
+	}
 
-    100% {
-        opacity: 0;
-    }
+	18% {
+		opacity: 1;
+		transform: translate(-27vw, 41vh) scale(1.8);
+	}
+
+	35% {
+		opacity: 1;
+		transform: translate(-18vw, 18vh) scale(1.1);
+	}
+
+	85% {
+		opacity: 0.9;
+		transform: translate(-2vw, 2vh) scale(0.85);
+	}
+
+	100% {
+		opacity: 0;
+		transform: translate(0px, 0px) scale(0.5);
+	}
 }
-@keyframes crosshair-shot {
-    0% {
-        transform: translate(-50%, -50%) scale(1.3f);
-    }
 
-    100% {
-        transform: translate(-50%, -50%) scale(1f);  
-    }
+@keyframes game-over-pop {
+	0% {
+		opacity: 0;
+		transform: scale(0.7);
+	}
+
+	60% {
+		opacity: 1;
+		transform: scale(1.08);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
 }
 
-@keyframes score-fall {
+@keyframes hud-damage-hit-a {
     0% {
-        opacity: 0;
-        transform: translateY(200px) scale(0.8f);
+        transform: scale(1) translate(0px, 0px) rotate(0deg);
+        filter-tint: #ff3b3b;
     }
 
     20% {
-        opacity: 1;
-        transform: scale(1.5f);
+        transform: scale(1.08) translate(10px, -8px) rotate(-3deg);
+        filter-tint: #ff3b3b;
+    }
+
+    45% {
+        transform: scale(1.06) translate(-8px, 6px) rotate(3deg);
+        filter-tint: #ff6b6b;
+    }
+
+    70% {
+        transform: scale(1.03) translate(5px, -4px) rotate(-1.5deg);
+        filter-tint: #ffaaaa;
     }
 
     100% {
-        opacity: 0;
-        transform: translateY(20px) scale(1f) rotate(10deg); // Fällt nach unten
+        transform: scale(1) translate(0px, 0px) rotate(0deg);
+        filter-tint: white;
     }
 }
 
-@keyframes score-center {
+@keyframes hud-damage-hit-b {
     0% {
-        color: white;
-        transform: translateY(100) scale(0.8);
+        transform: scale(1) translate(0px, 0px) rotate(0deg);
+        filter-tint: #ff3b3b;
     }
 
     20% {
-        color: white;
-        opacity: 1;
+        transform: scale(1.08) translate(10px, -8px) rotate(-3deg);
+        filter-tint: #ff3b3b;
+    }
+
+    45% {
+        transform: scale(1.06) translate(-8px, 6px) rotate(3deg);
+        filter-tint: #ff6b6b;
+    }
+
+    70% {
+        transform: scale(1.03) translate(5px, -4px) rotate(-1.5deg);
+        filter-tint: #ffaaaa;
     }
 
     100% {
-        color: red;
-        opacity: 1;
-        transform: translateY(25vw) translateX(-40vw) scale(3) rotate(8deg); // Fällt nach unten
+        transform: scale(1) translate(0px, 0px) rotate(0deg);
+        filter-tint: white;
     }
 }
-    // Globale Keyframes für das Wackeln
-    @keyframes shake-animation {
-        0% {
-            transform: rotate(0deg);
-        }
 
-        25% {
-            transform: rotate(-5deg); // Leichte Drehung nach links
-        }
-
-        50% {
-            transform: rotate(5deg); // Leichte Drehung nach rechts
-        }
-
-        75% {
-            transform: rotate(-5deg);
-        }
-
-        100% {
-            transform: rotate(0deg);
-        }
+@keyframes low-health-pulse {
+    0% {
+        transform: scale(1) rotate(0deg);
     }
-    // Globale Keyframes für das Wackeln
-    @keyframes shake-needle-animation {
-        0% {
-            transform: translateY(0);
-        }
 
-        25% {
-            transform: translateY(10);
-        }
-
-        50% {
-            transform: translateY(0);
-        }
-
-        75% {
-            transform: translateY(-10);
-        }
-
-        100% {
-            transform: translateY(0);
-        }
+    25% {
+        transform: scale(1.03) rotate(-2.5deg);
     }
-    // Globale Keyframes für das Wackeln vom Tacho
-    @keyframes shake-tacho-animation {
-        0% {
-            transform: rotate(0deg);
-        }
 
-        25% {
-            transform: rotate(-5deg); // Leichte Drehung nach links
-        }
-
-        75% {
-            transform: rotate(5deg); // Leichte Drehung nach rechts
-        }
-
-        100% {
-            transform: rotate(0deg);
-        }
+    50% {
+        transform: scale(1.06) rotate(0deg);
     }
-    // Globale Keyframes für das Wackeln vom Tacho
-    @keyframes rocket-grow-animation {
-        0% {
-            transform: scale(1.3f);
-        }
 
-        25% {
-            transform: scale(1.3f); // Leichte Drehung nach links
-        }
-
-        75% {
-            transform: scale(1.1); // Leichte Drehung nach rechts
-        }
-
-        100% {
-            transform: scale(1);
-        }
+    75% {
+        transform: scale(1.03) rotate(2.5deg);
     }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes super-low-health-pulse {
+    0% {
+        transform: scale(1) rotate(0deg);
+        filter-tint: white;
+    }
+
+    25% {
+        transform: scale(1.06) rotate(-5deg);
+        filter-tint: #ff8888;
+    }
+
+    50% {
+        transform: scale(1.12) rotate(0deg);
+        filter-tint: #ff3b3b;
+    }
+
+    75% {
+        transform: scale(1.06) rotate(5deg);
+        filter-tint: #ff8888;
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        filter-tint: white;
+    }
+}
+
+@keyframes shake-tacho-animation {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	25% {
+		transform: rotate(-5deg);
+	}
+
+	75% {
+		transform: rotate(5deg);
+	}
+
+	100% {
+		transform: rotate(0deg);
+	}
+}
+
+@keyframes rocket-grow-animation {
+	0% {
+		transform: scale(1.3);
+	}
+
+	25% {
+		transform: scale(1.3);
+	}
+
+	75% {
+		transform: scale(1.1);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}

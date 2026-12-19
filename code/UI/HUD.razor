@@ -5,224 +5,249 @@
 @inherits PanelComponent
 @namespace Sandbox
 
-@if(PlayerGun.IsValid() && PlayerHealth.IsValid() && HighscoreManager.IsValid())
+@if ( PlayerGun.IsValid() && PlayerHealth.IsValid() && HighscoreManager.IsValid() )
 {
-<root>
-    <div class="crosshair @(PlayerGun?.IsTargetingEnemy == true ? "on-target" : "")" 
-        style="transform: translate(-50%, -50%) scale(@PlayerGun.SinceShot.Relative.Remap(0f, 0.1f, 1.3f, 1f));"></div>
-    <div class="hitmarker @(PlayerGun.IsHitmarkerActive ? "active" : "")"></div>
-	<div class="multiplier-dial @(HighscoreManager.CalculateMultiplier() > 1.4f ? "on-fire" : "")">
-        <div class="multiplier-needle" 
-			style="transform: rotate( @HighscoreManager.CalculateMultiplier().Remap( 1, 2, 270, 90) deg );"></div>
-	</div>
-	<div class="ammocount @(Input.Pressed("attack2") ? "used" : "")">
-		<p>@($"🚀{PlayerGun.CurrentRockets}")</p>
-	</div>
-	<div class="vitals">
-	</div>
-	<div class="timer">
+	var isGameOver = PlayerHealth.CurrentHealth <= 0;
+	var multiplier = HighscoreManager.CalculateMultiplier();
 
-		<div class="timer-house">	</div>
-		<p>
-			<span>@($"{(int)HighscoreManager.TimeSpanSinceGameStart.TotalMinutes:00}")</span>
-			<span class="separator">:</span>
-			<span>@($"{HighscoreManager.TimeSpanSinceGameStart.Seconds:00}")</span>
-		</p>
-	</div>
-	<div class="score @(PlayerHealth.CurrentHealth == 0 ? $"Center" : "")">
-		@foreach (var popup in activePopups)
+	<root>
+		<!-- Center: Crosshair & Hitmarker -->
+		<div class="crosshair-container">
+			<div class="crosshair @(PlayerGun.IsTargetingEnemy ? "on-target" : "")"
+				 style="transform: scale(@PlayerGun.SinceShot.Relative.Remap(0f, 0.1f, 1.3f, 1f));"></div>
+			<div class="hitmarker @(PlayerGun.IsHitmarkerActive ? "active" : "")"></div>
+		</div>
+
+		<!-- Top Center: Timer + House -->
+		<div class="hud-top-center">
+			<div class="timer-widget">
+				<div class="timer-house"></div>
+				<div class="timer-display">
+					<span>@($"{(int)HighscoreManager.TimeSpanSinceGameStart.TotalMinutes:00}")</span>
+					<span class="separator">:</span>
+					<span>@($"{HighscoreManager.TimeSpanSinceGameStart.Seconds:00}")</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- Top Right: Multiplier Dial + Score -->
+		<div class="hud-top-right">
+			<div class="score-cluster">
+				<div class="multiplier-dial @(multiplier > 1.4f ? "on-fire" : "")">
+					<div class="multiplier-needle"
+						 style="transform: rotate(@multiplier.Remap(1f, 2f, 270f, 90f)deg);"></div>
+				</div>
+
+				<div class="score-panel @(isGameOver ? "hidden" : "")">
+					@foreach ( var popup in activePopups )
+					{
+						<p class="gained-score"
+						   @key="@popup.Id"
+						   style="right: @(popup.RandomOffset)px;">
+							@($"+{popup.Value}")
+						</p>
+					}
+					<p class="current-score">@($"{(int)displayedScore:0000000}")</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Bottom Left: Health Dial + Needle + Ammo -->
+		<div class="hud-bottom-left">
+			<div class="health-cluster @(isDamaged ? (damageToggle ? "damaged-a" : "damaged-b") : "")">
+				<div class="health-gauge">
+					<div class="health-dial @(PlayerHealth.CurrentHealth < PlayerHealth.SetHealth * 0.2f ? "super-low-health" : PlayerHealth.CurrentHealth < PlayerHealth.SetHealth * 0.4f ? "low-health" : "")"></div>
+					<div class="health-needle"
+						 style="transform: rotate(@PlayerHealth.CurrentHealth.Remap(0f, PlayerHealth.SetHealth, -140f, 138f)deg);"></div>
+				</div>
+
+				<div class="ammocount">
+					<p @key="@rocketAnimGeneration" class="@(rocketUsed ? "used" : "")">@($"🚀{PlayerGun.CurrentRockets}")</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Game Over Overlay (centered on all aspect ratios) -->
+		@if ( isGameOver )
 		{
-			<p class="gained-score"
-				   @key="@popup.Id"
-				   style="left: @(popup.RandomOffset)px;">
-				@($"+{popup.Value}")
-			</p>
+			<div class="game-over-overlay">
+				<p class="game-over-title">Game Over</p>
+				<p class="game-over-score">@($"{(int)displayedScore:0000000}")</p>
+			</div>
 		}
-		<!-- Wir zeigen hier nun displayedScore an, gerundet auf eine Ganzzahl -->
-		<p class="multiplier">@(PlayerHealth.CurrentHealth == 0 ? $"Game Over" : "")</p>
-		<p class="current-score">@($"{(int)displayedScore:00000000}")</p>
-
-
-	</div>
-	<div class="health-dial-almost @(PlayerHealth.CurrentHealth < PlayerHealth.SetHealth * 0.2f ? "super-low-health" : PlayerHealth.CurrentHealth < PlayerHealth.SetHealth * 0.4f ? "low-health" : "")"></div>
-	<div class="health-needle"
-		 style="transform: rotate( @PlayerHealth.CurrentHealth.Remap(0, PlayerHealth.SetHealth, -140, 138) deg );"> </div>
-</root>
+	</root>
 }
 
 @code
 {
-    public class ScorePopup
-    {
-        public Guid Id { get; set; } = Guid.NewGuid();
-        public int Value { get; set; }
-        public DateTime SpawnTime { get; set; }
-        public float RandomOffset { get; set; } // Für horizontale Streuung
-    }
+	public class ScorePopup
+	{
+		public Guid Id { get; set; } = Guid.NewGuid();
+		public int Value { get; set; }
+		public DateTime SpawnTime { get; set; }
+		public float RandomOffset { get; set; }
+	}
 
-    [Property] public LobbyManager LobbyManager { get; set; }
-    [Property] public HighscoreManager HighscoreManager { get; set; }
-    public HealthSystem PlayerHealth { get; set; }
-    public GunControl PlayerGun { get; set; }
+	[Property] public LobbyManager LobbyManager { get; set; }
+	[Property] public HighscoreManager HighscoreManager { get; set; }
+	public HealthSystem PlayerHealth { get; set; }
+	public GunControl PlayerGun { get; set; }
 
-    private float lastHealth;
-    private bool isDamaged;
-    private TimeSince SinceDamage;
+	private float lastHealth;
+	private bool isDamaged;
+	private bool damageToggle;
+	private TimeSince SinceDamage;
 
-    private float lastRocketCount;
-    private bool rocketUsed;
-    private TimeSince SinceRocketUsed;
+	private float lastRocketCount;
+	private bool rocketUsed;
+	private int rocketAnimGeneration;
+	private TimeSince SinceRocketUsed;
 
-    private List<ScorePopup> activePopups = new();
-    private float scoreProcessed = 0f;
-    private float displayedScore = 0f; // Der Wert, der momentan angezeigt wird
+	private List<ScorePopup> activePopups = new();
+	private float scoreProcessed = 0f;
+	private float displayedScore = 0f;
 
-    protected override void OnStart()
-    {
-        if ( !HighscoreManager.IsValid() )
-            HighscoreManager = Scene.GetAllComponents<HighscoreManager>().FirstOrDefault();
+	protected override void OnStart()
+	{
+		if ( !HighscoreManager.IsValid() )
+			HighscoreManager = Scene.GetAllComponents<HighscoreManager>().FirstOrDefault();
 
-        if ( !LobbyManager.IsValid() )
-            LobbyManager = Scene.GetAllComponents<LobbyManager>().FirstOrDefault();
+		if ( !LobbyManager.IsValid() )
+			LobbyManager = Scene.GetAllComponents<LobbyManager>().FirstOrDefault();
 
-        TryFindLocalPlayer();
+		TryFindLocalPlayer();
 
-        if ( PlayerHealth.IsValid() )
-        {
-            lastHealth = PlayerHealth.CurrentHealth;
-        }
+		if ( PlayerHealth.IsValid() )
+		{
+			lastHealth = PlayerHealth.CurrentHealth;
+		}
 
-        if ( PlayerGun.IsValid() )
-        {
-            lastRocketCount = PlayerGun.CurrentRockets;
-        }
+		if ( PlayerGun.IsValid() )
+		{
+			lastRocketCount = PlayerGun.CurrentRockets;
+		}
 
-        displayedScore = HighscoreManager.IsValid() ? HighscoreManager.CurrentScore : 0f;
-        scoreProcessed = displayedScore;
-    }
+		displayedScore = HighscoreManager.IsValid() ? HighscoreManager.CurrentScore : 0f;
+		scoreProcessed = displayedScore;
+	}
 
-    private void TryFindLocalPlayer()
-    {
-        if ( !LobbyManager.IsValid() )
-            LobbyManager = Scene.GetAllComponents<LobbyManager>().FirstOrDefault();
+	private void TryFindLocalPlayer()
+	{
+		if ( !LobbyManager.IsValid() )
+			LobbyManager = Scene.GetAllComponents<LobbyManager>().FirstOrDefault();
 
-        if ( LobbyManager.IsValid() && LobbyManager.ConnectedPlayers != null && Connection.Local != null )
-        {
-            if ( LobbyManager.ConnectedPlayers.TryGetValue( Connection.Local.SteamId, out var playerObj ) && playerObj.IsValid() )
-            {
-                if ( !PlayerHealth.IsValid() )
-                {
-                    PlayerHealth = playerObj.Components.Get<HealthSystem>();
-                    if ( PlayerHealth.IsValid() )
-                        lastHealth = PlayerHealth.CurrentHealth;
-                }
-                if ( !PlayerGun.IsValid() )
-                {
-                    PlayerGun = playerObj.Components.Get<GunControl>();
-                    if ( PlayerGun.IsValid() )
-                        lastRocketCount = PlayerGun.CurrentRockets;
-                }
-            }
-        }
-    }
-
-    protected override void OnUpdate()
-    {
-        if ( !HighscoreManager.IsValid() )
-        {
-            HighscoreManager = Scene.GetAllComponents<HighscoreManager>().FirstOrDefault();
-        }
-
-        if ( !PlayerHealth.IsValid() || !PlayerGun.IsValid() )
-        {
-            TryFindLocalPlayer();
-        }
-
-        if ( !HighscoreManager.IsValid() || !PlayerHealth.IsValid() || !PlayerGun.IsValid() )
-        {
-            return;
-        }
-        
-        // Wir nähern displayedScore dem echten Score an.
-        // 5f ist die Geschwindigkeit. Höhere Werte = schnelleres Hochzählen.
-        displayedScore = MathX.Lerp(displayedScore, HighscoreManager.CurrentScore, Time.Delta * 5f);
-
-        // Kleiner Fix: Wenn die Differenz winzig ist, hart setzen, um Flackern zu vermeiden
-        if (Math.Abs(displayedScore - HighscoreManager.CurrentScore) < 0.5f)
-        {
-            displayedScore = HighscoreManager.CurrentScore;
-        }
-
-        // 2. Neue Punkte erkennen und Popup hinzufügen
-        if (HighscoreManager.CurrentScore > scoreProcessed)
-        {
-            int diff = (int)(HighscoreManager.CurrentScore - scoreProcessed);
-            if (diff > 0)
-            {
-                activePopups.Add(new ScorePopup
+		if ( LobbyManager.IsValid() && LobbyManager.ConnectedPlayers != null && Connection.Local != null )
+		{
+			if ( LobbyManager.ConnectedPlayers.TryGetValue( Connection.Local.SteamId, out var playerObj ) && playerObj.IsValid() )
+			{
+				if ( !PlayerHealth.IsValid() )
 				{
-					Value = (int)diff,
+					PlayerHealth = playerObj.Components.Get<HealthSystem>();
+					if ( PlayerHealth.IsValid() )
+						lastHealth = PlayerHealth.CurrentHealth;
+				}
+				if ( !PlayerGun.IsValid() )
+				{
+					PlayerGun = playerObj.Components.Get<GunControl>();
+					if ( PlayerGun.IsValid() )
+						lastRocketCount = PlayerGun.CurrentRockets;
+				}
+			}
+		}
+	}
+
+	protected override void OnUpdate()
+	{
+		if ( !HighscoreManager.IsValid() )
+		{
+			HighscoreManager = Scene.GetAllComponents<HighscoreManager>().FirstOrDefault();
+		}
+
+		if ( !PlayerHealth.IsValid() || !PlayerGun.IsValid() )
+		{
+			TryFindLocalPlayer();
+		}
+
+		if ( !HighscoreManager.IsValid() || !PlayerHealth.IsValid() || !PlayerGun.IsValid() )
+		{
+			return;
+		}
+
+		displayedScore = MathX.Lerp( displayedScore, HighscoreManager.CurrentScore, Time.Delta * 5f );
+
+		if ( Math.Abs( displayedScore - HighscoreManager.CurrentScore ) < 0.5f )
+		{
+			displayedScore = HighscoreManager.CurrentScore;
+		}
+
+		if ( HighscoreManager.CurrentScore > scoreProcessed )
+		{
+			int diff = (int)(HighscoreManager.CurrentScore - scoreProcessed);
+			if ( diff > 0 )
+			{
+				activePopups.Add( new ScorePopup
+				{
+					Value = diff,
 					SpawnTime = DateTime.Now,
-                    // Ein zufälliger Versatz, damit die Zahlen nicht alle exakt übereinander liegen
-					RandomOffset = Random.Shared.Float(150, 155)
-				});
-            }
+					RandomOffset = Random.Shared.Float( 20f, 80f )
+				} );
+			}
 
-            scoreProcessed = HighscoreManager.CurrentScore;
-        }
+			scoreProcessed = HighscoreManager.CurrentScore;
+		}
 
-        // 3. Alte Popups entfernen (nach 0.6 Sekunden, passend zur CSS Animation)
-        activePopups.RemoveAll(p => (DateTime.Now - p.SpawnTime).TotalSeconds > 1);
+		activePopups.RemoveAll( p => (DateTime.Now - p.SpawnTime).TotalSeconds > 1 );
 
-        // Schadens-Check
-        if (PlayerHealth.CurrentHealth < lastHealth)
-        {
-            // Schaden wurde erkannt!
-            isDamaged = true;
-            SinceDamage = 0; // Dauer der Animation in Sekunden
-        }
+		if ( PlayerHealth.CurrentHealth < lastHealth )
+		{
+			isDamaged = true;
+			damageToggle = !damageToggle;
+			SinceDamage = 0;
+		}
 
-        lastHealth = PlayerHealth.CurrentHealth;
+		lastHealth = PlayerHealth.CurrentHealth;
 
-        // Timer herunterzählen, um die Klasse wieder zu entfernen
-        if (SinceDamage > 0.2f)
-        {
-            isDamaged = false;
-        }
+		if ( SinceDamage > 0.25f )
+		{
+			isDamaged = false;
+		}
 
-        // Rocket-Check
-        if (PlayerGun.CurrentRockets != lastRocketCount)
-        {
-            rocketUsed = true;
-            SinceRocketUsed = 0; // Dauer der Animation in Sekunden
-            lastRocketCount = PlayerGun.CurrentRockets;
-        }
-        if (SinceRocketUsed > 0.5f)
-        {
-            rocketUsed = false;
-        }
-    }
+		if ( PlayerGun.CurrentRockets != lastRocketCount )
+		{
+			rocketUsed = true;
+			rocketAnimGeneration++;
+			SinceRocketUsed = 0;
+			lastRocketCount = PlayerGun.CurrentRockets;
+		}
 
-    protected override int BuildHash() {
+		if ( SinceRocketUsed > 0.25f )
+		{
+			rocketUsed = false;
+		}
+	}
 
-        if (!HighscoreManager.IsValid() || !PlayerHealth.IsValid() || !PlayerGun.IsValid())
-        {
-            return 0;
-        }
+	protected override int BuildHash()
+	{
+		if ( !HighscoreManager.IsValid() || !PlayerHealth.IsValid() || !PlayerGun.IsValid() )
+		{
+			return 0;
+		}
 
-        var hash = new System.HashCode();
-        hash.Add(displayedScore);
-        hash.Add(HighscoreManager.LastGainedScore);
-        hash.Add(HighscoreManager.TimeSpanSinceGameStart.Seconds);
-        hash.Add(activePopups.Count);
-        hash.Add(HighscoreManager.CalculateMultiplier());
-        hash.Add(PlayerHealth.CurrentHealth);
-        hash.Add(isDamaged);
-        hash.Add(PlayerGun.CurrentRockets);
-        hash.Add(PlayerGun.IsTargetingEnemy);
-        hash.Add(PlayerGun.IsHitmarkerActive);
-        hash.Add(PlayerGun.SinceShot.Relative);
+		var hash = new System.HashCode();
+		hash.Add( displayedScore );
+		hash.Add( HighscoreManager.TimeSpanSinceGameStart.Seconds );
+		hash.Add( activePopups.Count );
+		hash.Add( HighscoreManager.CalculateMultiplier() );
+		hash.Add( PlayerHealth.CurrentHealth );
+		hash.Add( isDamaged );
+		hash.Add( damageToggle );
+		hash.Add( rocketUsed );
+		hash.Add( rocketAnimGeneration );
+		hash.Add( PlayerGun.CurrentRockets );
+		hash.Add( PlayerGun.IsTargetingEnemy );
+		hash.Add( PlayerGun.IsHitmarkerActive );
+		hash.Add( PlayerGun.SinceShot.Relative );
 
-        return hash.ToHashCode(); 
-    }
+		return hash.ToHashCode();
+	}
 }

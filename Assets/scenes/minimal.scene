@@ -210,7 +210,7 @@
           "OnComponentUpdate": null,
           "Opacity": 1,
           "Scale": 1,
-          "ScaleStrategy": "FollowDesktopScaling",
+          "ScaleStrategy": "ConsistentHeight",
           "TargetCamera": null,
           "Timing": "AfterPostProcess",
           "ZIndex": 100
