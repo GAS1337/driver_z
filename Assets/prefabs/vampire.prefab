@@ -30,7 +30,7 @@
         "NetworkFlags": 0,
         "NetworkOrphaned": 0,
         "NetworkTransmit": true,
-        "OwnerTransfer": 1,
+        "OwnerTransfer": 0,
         "Components": [
           {
             "__type": "HealthSystem",
@@ -213,6 +213,7 @@
                 "Flags": 0,
                 "BodyGroups": 18446744073709551615,
                 "CreateAttachments": false,
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "MaterialGroup": null,
                 "MaterialOverride": null,
@@ -296,6 +297,11 @@
                       "mode": "Mirrored"
                     }
                   ]
+                },
+                "AngularVelocity": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
                 },
                 "ApplyAlpha": true,
                 "ApplyColor": true,
@@ -424,6 +430,7 @@
                 "__version": 2,
                 "Additive": false,
                 "Alignment": "LookAtCamera",
+                "ApparentSizeFade": "0 0",
                 "BlurAmount": 1,
                 "BlurOpacity": 0.5,
                 "BlurSpacing": 0.5,
@@ -435,6 +442,7 @@
                 "LeadingTrail": false,
                 "Lighting": false,
                 "MotionBlur": true,
+                "NormalTexture": null,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -443,6 +451,8 @@
                 "OnComponentUpdate": null,
                 "Opaque": false,
                 "PlaybackSpeed": 1,
+                "Refraction": false,
+                "RefractionStrength": 8,
                 "RenderOptions": {
                   "GameLayer": true,
                   "OverlayLayer": false,
@@ -467,7 +477,10 @@
                         "LoopEnd": -1,
                         "Frames": [
                           {
-                            "Texture": "textures/shapes/sphere1.vtex",
+                            "Texture": {
+                              "Id": "0c2cf3e1-3015-469d-af9f-6aab9c16014d",
+                              "Path": "textures/shapes/sphere1.vtex"
+                            },
                             "BroadcastMessages": []
                           }
                         ]
@@ -478,7 +491,11 @@
                   "compiled": null
                 },
                 "StartingAnimationName": "Default",
-                "TextureFilter": "Bilinear"
+                "StretchFadeIn": 0,
+                "StretchLengthLimits": "0,2000",
+                "StretchTime": 0.1,
+                "TextureFilter": "Bilinear",
+                "VelocityStretch": false
               },
               {
                 "__type": "Sandbox.ParticleConeEmitter",
@@ -518,7 +535,10 @@
                 "DestroyOnEnd": false,
                 "DistanceBias": "1,1,1",
                 "Duration": 1,
+                "LocalDirection": false,
                 "Loop": false,
+                "MinimumRadius": 0,
+                "NormalizeBias": false,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,
@@ -527,6 +547,7 @@
                 "OnComponentUpdate": null,
                 "OnEdge": false,
                 "OneSidedAxes": "None",
+                "RadialVelocity": 0,
                 "Radius": 20,
                 "Rate": 0,
                 "RateOverDistance": 0,
@@ -863,7 +884,11 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
-        "ExcludedBodies": "",
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
         "IncludedBodies": "",
         "DeferGeneration": false,
         "CustomBounds": false

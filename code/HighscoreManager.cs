@@ -95,7 +95,7 @@ public sealed class HighscoreManager : Component
 
 		}
 		LastGainedScore = amount;
-		Log.Info("Score increased by " + amount + ". Current score: " + CurrentScore + " Last Gained Score: " + LastGainedScore);
+		// Log.Info("Score increased by " + amount + ". Current score: " + CurrentScore + " Last Gained Score: " + LastGainedScore);
 	}
 
 	public float CalculateMultiplier()

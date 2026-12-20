@@ -9,11 +9,11 @@
     "Scale": "0.5,0.5,0.5",
     "Tags": "enemy,cow",
     "Enabled": true,
-    "NetworkMode": 2,
+    "NetworkMode": 1,
     "NetworkFlags": 0,
     "NetworkOrphaned": 0,
     "NetworkTransmit": true,
-    "OwnerTransfer": 1,
+    "OwnerTransfer": 0,
     "Components": [
       {
         "__type": "Sandbox.ModelRenderer",
@@ -22,11 +22,15 @@
         "Flags": 0,
         "BodyGroups": 18446744073709551615,
         "CreateAttachments": false,
+        "LightmapOffset": null,
         "LodOverride": null,
         "MaterialGroup": null,
         "MaterialOverride": null,
         "Materials": null,
-        "Model": "models/kenney_cube-pets_1.0/animal-chick.vmdl",
+        "Model": {
+          "Id": "d97cbe1f-1e67-4505-a4f7-2630d5adf63d",
+          "Path": "models/kenney_cube-pets_1.0/animal-chick.vmdl"
+        },
         "OnComponentDestroy": null,
         "OnComponentDisabled": null,
         "OnComponentEnabled": null,
@@ -53,6 +57,7 @@
         "Gravity": true,
         "GravityScale": 1,
         "ImpactDamage": 0,
+        "InertiaScale": 1,
         "LinearDamping": 0,
         "Locking": {
           "X": false,
@@ -74,6 +79,7 @@
         "OnComponentUpdate": null,
         "OverrideMassCenter": false,
         "RigidbodyFlags": 0,
+        "SleepThreshold": 2,
         "StartAsleep": false
       },
       {
@@ -88,7 +94,9 @@
         "OnComponentFixedUpdate": null,
         "OnComponentStart": null,
         "OnComponentUpdate": null,
-        "SetHealth": 9999999
+        "OrbitalCameraController": null,
+        "SetHealth": 9999999,
+        "SetPoints": 500
       },
       {
         "__type": "Sandbox.CapsuleCollider",
@@ -122,8 +130,14 @@
         "__guid": "d1d8b4c9-60e0-40fd-b54d-ff19944d608e",
         "__enabled": true,
         "Flags": 0,
-        "DamageSound": "sounds/chicken/chicken-scream.sound",
-        "IdleSound": "sounds/chicken/chicken-idle.sound",
+        "DamageSound": {
+          "Id": "b7a4b023-e03f-4b4d-aafd-534ae3c4dc50",
+          "Path": "sounds/chicken/chicken-scream.sound"
+        },
+        "IdleSound": {
+          "Id": "393964b4-6bd4-44de-83f6-d26aef54fd6a",
+          "Path": "sounds/chicken/chicken-idle.sound"
+        },
         "OnComponentDestroy": null,
         "OnComponentDisabled": null,
         "OnComponentEnabled": null,
@@ -135,6 +149,7 @@
     "Children": [],
     "__properties": {
       "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
       "TimeScale": 1,
       "WantsSystemScene": true,
       "Metadata": {},
@@ -147,8 +162,13 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
-        "ExcludedBodies": "",
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
         "IncludedBodies": "",
+        "DeferGeneration": false,
         "CustomBounds": false
       }
     },

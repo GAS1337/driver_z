@@ -51,7 +51,7 @@ public sealed class RotationControl : Component
 
 		if ( HealthSystem.IsDead )
 		{
-			Log.Info( "RotationControl: Car destroyed" );
+			// Log.Info( "RotationControl: Car destroyed" );
 			IsGrounded = true; 
 			return; 
 		}
@@ -60,7 +60,7 @@ public sealed class RotationControl : Component
 		// DebugOverlay.Line( VelLine );
 		if ( LogSpeed )
 		{
-			Log.Info( "Speed/4: " + VelLine.Delta.Length );
+			// Log.Info( "Speed/4: " + VelLine.Delta.Length );
 			LogSpeed = +1;
 		}
 

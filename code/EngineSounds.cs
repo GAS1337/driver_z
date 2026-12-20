@@ -53,7 +53,7 @@ public sealed class EngineSounds : Component
 	{
 		if (SinceSoundRestart > 10f)
 		{
-			Log.Info( "Restarting Engine Sounds" );
+			// Log.Info( "Restarting Engine Sounds" );
 
 			IdleSound.Enabled = false;
 			// GasSound.Enabled = false;

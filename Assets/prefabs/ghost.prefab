@@ -30,7 +30,7 @@
         "NetworkFlags": 0,
         "NetworkOrphaned": 0,
         "NetworkTransmit": true,
-        "OwnerTransfer": 1,
+        "OwnerTransfer": 0,
         "Components": [
           {
             "__type": "HealthSystem",

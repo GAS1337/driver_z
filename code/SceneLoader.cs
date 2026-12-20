@@ -12,7 +12,7 @@ public sealed class SceneLoader : Component, Component.ITriggerListener
 
 	public SceneLoadOptions SceneLoadOptions;
 
-	int triggerId = 0;
+	[Sync] int triggerId { get; set; } = 0;
 	bool UpdateCountdown = false;
 
 	TimeUntil TimeUntilStarting;
@@ -31,7 +31,7 @@ public sealed class SceneLoader : Component, Component.ITriggerListener
 		if ( !other.Tags.Has( "carbody" ) ) { return; }
 
 		triggerId++;
-		Log.Info( other.Name + triggerId );
+		// Log.Info( other.Name + triggerId );
 
 		// Start Countdown
 		StartCountdown( triggerId, Timer );
@@ -39,13 +39,14 @@ public sealed class SceneLoader : Component, Component.ITriggerListener
 		UpdateCountdown = true;
 		TimeUntilStarting = Timer;
 	}
+
 	public void OnTriggerExit( GameObject other )
 	{
 		if ( !other.Tags.Has( "carbody" ) ) { return; }
 
 		triggerId++;
-		Log.Info( other.Name + "left" + triggerId );
-		//Reset Text
+		// Log.Info( other.Name + "left" + triggerId );
+		// Reset Text
 		CountdownText.Text = "Enter to Start!";
 		UpdateCountdown = false;
 	}
@@ -56,8 +57,18 @@ public sealed class SceneLoader : Component, Component.ITriggerListener
 		SetCountdownText();
 	}
 
-	public async Task StartCountdown(int id, float cd) 
+
+	[Rpc.Host]
+	public void RpcStartCountdown( SceneFile scene, int id, float cd ) 
+	{ 
+		Log.Info( "RPC Start Countdown" );
+		SceneLoadOptions.SetScene( scene );
+		StartCountdown( id, cd );
+	} 
+
+	async Task StartCountdown(int id, float cd)
 	{
+		Log.Info( "Host Start Countdown " + id + " ? " + triggerId );
 		await Task.DelayRealtimeSeconds( cd );
 		if ( triggerId != id ) 
 		{

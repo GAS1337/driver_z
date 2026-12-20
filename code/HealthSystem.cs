@@ -20,8 +20,8 @@ public sealed class HealthSystem : Component, HealthSystem.IHealthEvent
 
 	HighscoreManager HighscoreManager;
 
-	public float CurrentHealth;
-	public bool IsDead => CurrentHealth <= 0;
+	[Sync] public float CurrentHealth { get; set; }
+	[Sync] public bool IsDead => CurrentHealth <= 0;
 
 	TimeSince TimeSinceLastDamage;
 	Random Random;

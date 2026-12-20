@@ -163,7 +163,7 @@
               "Z": 0
             },
             "InitialYaw": 0,
-            "Lifetime": 0.5000001,
+            "Lifetime": 0.79999983,
             "LocalSpace": 0,
             "MaxParticles": 100,
             "OnComponentDestroy": null,
@@ -189,20 +189,20 @@
               "Type": "Curve",
               "Evaluation": "Life",
               "CurveA": {
-                "rangey": "0.0199999958,200",
+                "rangey": "0.00100000005,200",
                 "frames": [
                   {
                     "x": 0,
                     "y": 0,
-                    "in": -3.1415927,
-                    "out": 3.1415927,
+                    "in": -3.4814827,
+                    "out": 3.4814827,
                     "mode": "Mirrored"
                   },
                   {
                     "x": 1,
                     "y": 1,
-                    "in": 0,
-                    "out": 0,
+                    "in": -0.18749999,
+                    "out": 0.18749999,
                     "mode": "Mirrored"
                   }
                 ]
@@ -318,17 +318,17 @@
                     "mode": "Mirrored"
                   },
                   {
-                    "x": 0.3234375,
+                    "x": 0.24343757,
                     "y": 1,
-                    "in": 4.199999,
-                    "out": -4.199999,
+                    "in": -0.041580167,
+                    "out": 0.041580167,
                     "mode": "Mirrored"
                   },
                   {
                     "x": 0.5984375,
-                    "y": 0.3818612,
-                    "in": 1.4348687,
-                    "out": -1.4348687,
+                    "y": 0.38186118,
+                    "in": 2.9104366,
+                    "out": -2.9104366,
                     "mode": "Mirrored"
                   },
                   {

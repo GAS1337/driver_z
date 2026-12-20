@@ -11,7 +11,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 {
 	LobbyManager LobbyManager;
 	[Property] NavMeshAgent Agent;
-	[Property] GameObject ClosestPlayer;
+	[Property, Sync] GameObject ClosestPlayer { get; set; }
 	[Property] Rigidbody Body;
 	[Property] ModelRenderer Model;
 	[Property] ModelRenderer LeftArmModel;
@@ -105,30 +105,14 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 
 	protected override void OnFixedUpdate()
 	{
-		float minDistanceSq = float.MaxValue;
-		foreach ( GameObject player in LobbyManager.ConnectedPlayers.Values )
-		{
-			if ( !player.IsValid() || player.GetComponent<HealthSystem>().IsDead ) return;
-			float distSq = WorldPosition.DistanceSquared( player.GetComponent<RotationControl>().CarBody.WorldPosition );
-			// Log.Info( player.Name + " is " + distSq + " far away" ); 
+		FindClosestPlayer();
 
-
-			if ( distSq < minDistanceSq )
-			{
-				minDistanceSq = distSq;
-				if ( !player.IsValid() ) return;
-				ClosestPlayer = player.GetComponent<RotationControl>().CarBody.GameObject;
-				// Log.Info( "ClosestPlayer: " +ClosestPlayer.Name + " is " + distSq + " far away" );
-
-			}
-		}
-
-		if (!ClosestPlayer.IsValid()) return;
+		if ( !ClosestPlayer.IsValid() ) return;
 
 		// DebugOverlay.Sphere( new Sphere( Body.WorldPosition, SlamRadius ), Color.Orange );
 		DistanceToPlayer = (ClosestPlayer.WorldPosition - WorldPosition).Length;
 
-		switch ( CurrentState ) 
+		switch ( CurrentState )
 		{
 			default:
 				Agent.Stop();
@@ -141,7 +125,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 				Agent.Enabled = false;
 				// DebugOverlay.Sphere(new Sphere(WorldPosition, 15000));
 
-				if ( DistanceToPlayer < CulledRange ) 
+				if ( DistanceToPlayer < CulledRange )
 				{
 					Agent.Enabled = true;
 					Agent.MoveTo( Body.WorldPosition );
@@ -154,10 +138,10 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 				Agent.MaxSpeed = 500;
 				Agent.Acceleration = 500;
 
-				if ( NextWander && Agent.TargetPosition.HasValue && ((Vector3)Agent.TargetPosition - Body.WorldPosition).IsNearlyZero(300) )
+				if ( NextWander && Agent.TargetPosition.HasValue && ((Vector3)Agent.TargetPosition - Body.WorldPosition).IsNearlyZero( 300 ) )
 				{
 					DoWander();
-					NextWander = WanderCooldown + random.Float(0f, 0.1f);
+					NextWander = WanderCooldown + random.Float( 0f, 0.1f );
 				}
 
 				if ( DistanceToPlayer > CulledRange ) { CurrentState = ZombieState.Culled; }
@@ -168,7 +152,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 			case ZombieState.Approach: // STATE IS APPROACH
 				StateDebugText.Text = "Approach";
 
-				if ( !(Agent.AgentPosition - Body.WorldPosition).IsNearlyZero(50f) ) { Agent.SetAgentPosition( Body.WorldPosition ); }
+				if ( !(Agent.AgentPosition - Body.WorldPosition).IsNearlyZero( 50f ) ) { Agent.SetAgentPosition( Body.WorldPosition ); }
 				Agent.UpdatePosition = true; Agent.UpdateRotation = false;
 				Agent.MaxSpeed = 800;
 				Agent.Acceleration = 500;
@@ -177,7 +161,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 				if ( NextMove )
 				{
 					Agent.MoveTo( ClosestPlayer.WorldPosition + (Body.WorldPosition - ClosestPlayer.WorldPosition).Normal * 200 );
-					NextMove = MoveCooldown + random.Float(0f, 0.1f);
+					NextMove = MoveCooldown + random.Float( 0f, 0.1f );
 				}
 				LookAtPlayer();
 				AnimateArms();
@@ -186,22 +170,22 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 				if ( DistanceToPlayer > ApproachRange )
 				{
 					Agent.UpdateRotation = true;
-					Agent.MaxSpeed = 240; 
-					CurrentState = ZombieState.Wander; 
+					Agent.MaxSpeed = 240;
+					CurrentState = ZombieState.Wander;
 				}
 
 				// Go to slam if near and NextSlam
 				if ( DistanceToPlayer < (SlamRadius * 2) && NextSlam ) { NextChargeSlam = 1; CurrentState = ZombieState.Slam; }
 
 				// Go to Leap if NextMove, Distance und sightlineCheck 
-				if ( DistanceToPlayer < LeapRange && DistanceToPlayer > SlamRadius * 3 && NextLeap && NextSlam ) 
+				if ( DistanceToPlayer < LeapRange && DistanceToPlayer > SlamRadius * 3 && NextLeap && NextSlam )
 				{
 					SceneTraceResult checkSightline = Scene.Trace.Sphere( 64, Body.WorldPosition + Vector3.Up * 300, ClosestPlayer.WorldPosition + Vector3.Up * 300 )
 						.IgnoreGameObjectHierarchy( GameObject )
 						.WithoutTags( "enemy", "player", "world" )
 						.Run();
 					// DebugOverlay.Trace( checkSightline );
-					if ( !checkSightline.Hit ) CurrentState = ZombieState.Leap; 
+					if ( !checkSightline.Hit ) CurrentState = ZombieState.Leap;
 				}
 
 				break;
@@ -213,7 +197,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 				if ( !IsChargingSlam ) AnimateSlam();
 				// Increase Charge to 100 then DoSlam()
 				if ( NextChargeSlam ) { IsChargingSlam = false; DoSlam(); }
-				
+
 				if ( DistanceToPlayer < 7000 && NextChargeSlam ) { CurrentState = ZombieState.Approach; }
 
 				break;
@@ -232,19 +216,19 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 					.Run();
 				// DebugOverlay.Trace( groundCheck );
 
-				if (groundCheck.Hit)
+				if ( groundCheck.Hit )
 				{
 					LookAtPlayer();
 				}
 				else
 				{
-					Body.SmoothRotate( Rotation.LookAt( Body.WorldPosition + Body.Velocity.WithZ(0) * 1000, Vector3.Up ), 0.5f, 0.01f );
-					AnimateArms(0, -165);
+					Body.SmoothRotate( Rotation.LookAt( Body.WorldPosition + Body.Velocity.WithZ( 0 ) * 1000, Vector3.Up ), 0.5f, 0.01f );
+					AnimateArms( 0, -165 );
 				}
 
 				// Einmal am anfang leapen
-				if ( NextLeap ) 
-				{ 
+				if ( NextLeap )
+				{
 					DoLeap();
 					AnimateLeap();
 				}
@@ -273,12 +257,33 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 					.Run();
 				// DebugOverlay.Trace( groundCheck );
 
-				if (KnockBack && groundCheck.Hit) 
+				if ( KnockBack && groundCheck.Hit )
 				{
 					Agent.UpdatePosition = true;
 					CurrentState = ZombieState.Wander;
 				}
 				break;
+		}
+	}
+
+	private void FindClosestPlayer()
+	{
+		if ( IsProxy ) return;
+		float minDistanceSq = float.MaxValue;
+		ClosestPlayer = null;
+		foreach ( GameObject player in LobbyManager.ConnectedPlayers.Values )
+		{
+			if ( !player.IsValid() || player.GetComponent<HealthSystem>().IsDead ) continue;
+			RotationControl playerRotationControl = player.GetComponent<RotationControl>();
+			float distSq = WorldPosition.DistanceSquared( playerRotationControl.CarBody.WorldPosition );
+			// Log.Info( player.Name + " is " + distSq + " far away" ); 
+
+			if ( distSq < minDistanceSq )
+			{
+				minDistanceSq = distSq;
+				ClosestPlayer = playerRotationControl.CarBody.GameObject;
+				// Log.Info( "ClosestPlayer: " +ClosestPlayer.Name + " is " + distSq + " far away" );
+			}
 		}
 	}
 
@@ -332,7 +337,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 	void DoSlam()
 	{
 		AnimateHit();
-		Log.Info( $"{GameObject.Name} is slamming!" );
+		// Log.Info( $"{GameObject.Name} is slamming!" );
 		// Attack Trace
 		// AnimateSlam();
 		var attackTrace = Scene.Trace.Sphere( SlamRadius, Body.WorldPosition, Body.WorldPosition )
@@ -351,7 +356,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 		{
 			if ( !attackTrace.GameObject.IsValid ) return;
 
-			Log.Info( $"Slam hit: {attackTrace.GameObject.Name}" );
+			// Log.Info( $"Slam hit: {attackTrace.GameObject.Name}" );
 			attackTrace.GameObject.GetComponentInParent<HealthSystem>().Damage( 500 );
 
 			if ( !attackTrace.GameObject.GetComponent<Rigidbody>().IsValid ) return;
@@ -412,7 +417,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 			float worldGravity = Scene.PhysicsWorld.Gravity.Length;
 			float gravityScale = Math.Max( 0.5f, gravityNeeded / worldGravity );
 
-			Log.Info( $"[LEAP] SUCCESS  gravityScale: {gravityScale:F2}" );
+			//Log.Info( $"[LEAP] SUCCESS  gravityScale: {gravityScale:F2}" );
 
 			// === Wende Leap an ===
 			TargetPos = impactPoint;
@@ -435,7 +440,7 @@ public sealed class ZombieBrain : Component, HealthSystem.IHealthEvent
 			float worldGravity = Scene.PhysicsWorld.Gravity.Length;
 			float gravityScale = Math.Max( 0.5f, gravityNeeded / worldGravity );
 
-			Log.Info( $"[LEAP] NO PREDICTION gravityScale: {gravityScale:F2}" );
+			// Log.Info( $"[LEAP] NO PREDICTION gravityScale: {gravityScale:F2}" );
 
 			// === Wende Leap an ===
 			TargetPos = impactPoint;

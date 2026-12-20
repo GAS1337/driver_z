@@ -13,6 +13,12 @@ public sealed class RevivalZone : Component, Component.ITriggerListener
 		LobbyManager = Scene.Get<LobbyManager>();
 	}
 
+	protected override void OnEnabled()
+	{
+		RevivingCounter = 0;
+		SinceReviveStart = 0;
+	}
+
 	protected override void OnUpdate()
 	{
 		if ( IsProxy ) return;
@@ -41,7 +47,7 @@ public sealed class RevivalZone : Component, Component.ITriggerListener
 	{
 		if ( other.Tags.Has( "carbody" ) && other.Network.Owner != GameObject.Network.Owner )
 		{
-			Log.Info( $"Player left revival zone. Counter: {RevivingCounter}" );
+			// Log.Info( $"Player left revival zone. Counter: {RevivingCounter}" );
 			RevivingCounter--;
 		}
 	}

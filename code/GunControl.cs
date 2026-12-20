@@ -70,21 +70,15 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 		Sound.Play( "sounds/player-dead-8bit.sound", CarBody.WorldPosition );
 		LobbyManager.ChangeDeadPlayerCount( +1 );
 
-		// HighscoreManager.ResetScore();
+		CarBody.Velocity = Vector3.Zero;
+		RevivalZone.Enabled = true;
+	}
 
-		if ( LobbyManager.DeadPlayerCount >= LobbyManager.ConnectedPlayers.Count )
-		{
-			DeathVignette();
-			HighscoreManager.WriteToLeaderboard( LobbyManager.ConnectedPlayers.Count );
-			SceneLoader.SceneLoadOptions.SetScene( SceneLoader.LobbyScene );
-			SceneLoader.StartCountdown( 0, 5 );
-		}
-		else 
-		{ 
-			CarBody.Velocity = Vector3.Zero;
-			RevivalZone.Enabled = true;
-		}
-
+	public void GameOver()
+	{
+		DeathVignette();
+		HighscoreManager.WriteToLeaderboard( LobbyManager.ConnectedPlayers.Count );
+		SceneLoader.RpcStartCountdown( SceneLoader.LobbyScene, 0, 5 );
 	}
 
 	void ILeaderboardEvent.OnGlobalHit()
@@ -208,7 +202,7 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 						bool isDead = SightlineTrace.GameObject.GetComponent<HealthSystem>().Damage( 50f );
 						if ( isDead ) 
 						{
-							Log.Info( $"Killed {SightlineTrace.GameObject.Name}" );
+							// Log.Info( $"Killed {SightlineTrace.GameObject.Name}" );
 							RippleParticle.Clone(SightlineTrace.HitPosition, Rotation.Identity, 1f );
 						}
 					}
@@ -225,6 +219,7 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 					else if ( SightlineTrace.GameObject.GetComponent<VampireBrain>() != null )
 					{
 						SightlineTrace.GameObject.Parent.Network.TakeOwnership();
+						SightlineTrace.GameObject.Network.TakeOwnership();
 						newBulletSparkEnemy = BulletSparkEnemy.Clone( SightlineTrace.HitPosition, Rotation.LookAt( SightlineTrace.Normal, Vector3.Up ) );
 
 						SightlineTrace.GameObject.GetComponent<VampireBrain>().CurrentState = VampireState.Staggered;
@@ -238,6 +233,7 @@ public sealed class GunControl : Component, HealthSystem.IHealthEvent, Leaderboa
 					else if ( SightlineTrace.GameObject.GetComponent<GhostBrain>() != null )
 					{
 						SightlineTrace.GameObject.Parent.Network.TakeOwnership();
+						SightlineTrace.GameObject.Network.TakeOwnership();
 						newBulletSparkEnemy = BulletSparkEnemyGhost.Clone( SightlineTrace.HitPosition, Rotation.LookAt( SightlineTrace.Normal, Vector3.Up ) );
 
 						SightlineTrace.GameObject.GetComponent<GhostBrain>().CurrentState = GhostState.Staggered;

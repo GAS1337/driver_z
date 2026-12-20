@@ -21,7 +21,7 @@ public sealed class AchievementTriggerzone : Component, Component.ITriggerListen
 		{
 			if ( AchievementName == null ) { Log.Error( $"{GameObject}: AchievementName is null" ); return; }
 			Sandbox.Services.Achievements.Unlock( AchievementName );
-			Log.Info( $"{AchievementName} unlocked!" );
+			// Log.Info( $"{AchievementName} unlocked!" );
 
 			if (SendTime)
 			{

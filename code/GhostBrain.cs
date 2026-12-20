@@ -11,7 +11,7 @@ public enum GhostState { Culled, Idle, Moving, Attack, Staggered }
 public sealed class GhostBrain : Component, HealthSystem.IHealthEvent
 {
 	LobbyManager LobbyManager;
-	[Property] GameObject ClosestPlayer;
+	[Property, Sync] GameObject ClosestPlayer { get; set; }
 	Rigidbody PlayerBody;
 	[Property] GameObject GhostBall;
 	[Property] GameObject DeadGhost;
@@ -95,23 +95,8 @@ public sealed class GhostBrain : Component, HealthSystem.IHealthEvent
 
 	protected override void OnFixedUpdate()
 	{
-		float minDistanceSq = float.MaxValue;
-		foreach (GameObject player in LobbyManager.ConnectedPlayers.Values )
-		{
-			if ( !player.IsValid() || player.GetComponent<HealthSystem>().IsDead ) return;
-			float distSq = WorldPosition.DistanceSquared( player.GetComponent<RotationControl>().CarBody.WorldPosition );
-			// Log.Info( player.Name + " is " + distSq + " far away" ); 
-			
-
-			if ( distSq < minDistanceSq )
-			{
-				minDistanceSq = distSq;
-				if ( !player.IsValid() ) return;
-				ClosestPlayer = player.GetComponent<RotationControl>().CarBody.GameObject;
-				PlayerBody = player.GetComponent<RotationControl>().CarBody;
-				// Log.Info( "ClosestPlayer: " +ClosestPlayer.Network.Owner.Name + " is " + distSq + " far away" );
-			}
-		}
+		FindClosestPlayer();
+		if ( !ClosestPlayer.IsValid() ) { return; }
 
 		if (SinceGroundCheck > 0.3f && CurrentState != GhostState.Idle ) 
 		{
@@ -220,6 +205,26 @@ public sealed class GhostBrain : Component, HealthSystem.IHealthEvent
 
 	}
 
+	private void FindClosestPlayer()
+	{
+		if ( IsProxy ) return;
+		float minDistanceSq = float.MaxValue;
+		ClosestPlayer = null;
+		foreach ( GameObject player in LobbyManager.ConnectedPlayers.Values )
+		{
+			if ( !player.IsValid() || player.GetComponent<HealthSystem>().IsDead ) continue;
+			RotationControl playerRotationControl = player.GetComponent<RotationControl>();
+			float distSq = WorldPosition.DistanceSquared( playerRotationControl.CarBody.WorldPosition );
+			// Log.Info( player.Name + " is " + distSq + " far away" ); 
+
+			if ( distSq < minDistanceSq )
+			{
+				minDistanceSq = distSq;
+				ClosestPlayer = playerRotationControl.CarBody.GameObject;
+				// Log.Info( "ClosestPlayer: " +ClosestPlayer.Name + " is " + distSq + " far away" );
+			}
+		}
+	}
 	private void LookAtPlayer()
 	{
 		if ( GameObject.WorldRotation.Forward.Angle( PlayerBody.WorldPosition - GameObject.WorldPosition ) > 1 )

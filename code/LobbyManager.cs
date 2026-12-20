@@ -35,7 +35,7 @@ public sealed class LobbyManager : Component, Component.INetworkListener
 	[Property] public GameObject Screen { get; set; }
 
 	[Sync] public NetDictionary<SteamId, GameObject> ConnectedPlayers { get; set; } = new();
-	[Sync] public int DeadPlayerCount { get; set; } = 0;
+	[Sync, Change( nameof(OnDeadPlayerCountChanged) )] public int DeadPlayerCount { get; set; } = 0;
 
 	Network.LobbyConfig lobbyConfig = new();
 
@@ -118,7 +118,6 @@ public sealed class LobbyManager : Component, Component.INetworkListener
 	public void OnDisconnected( Connection channel )
 	{
 		CleanConnectedPlayers( channel );
-		Log.Info( $"Client {channel.Name} disconnected from the server" );
 	}
 
 	[Rpc.Host]
@@ -134,6 +133,21 @@ public sealed class LobbyManager : Component, Component.INetworkListener
 	public void ChangeDeadPlayerCount( int delta )
 	{
 		DeadPlayerCount += delta;
+	}
+
+	public void OnDeadPlayerCountChanged( int oldValue, int newValue )
+	{
+		if ( newValue >= ConnectedPlayers.Count )
+		{
+			foreach ( var player in ConnectedPlayers.Values.Where( p => !p.Network.Owner.IsHost ) )
+			{
+				var gunControl = player.Components.Get<GunControl>();
+				if ( gunControl.IsValid() )
+				{
+					gunControl.GameOver();
+				}
+			}
+		}
 	}
 
 	/// <summary>

@@ -8,7 +8,7 @@ public sealed class Pointkit : Component, Component.ITriggerListener
 	HighscoreManager HighscoreManager;
 
 	SceneTraceResult GroundTrace;
-	int id = 0;
+	[Sync] bool IsUsed { get; set; } = false;
 	Vector3 MittelPunkt;
 	float SchwebeDistance = 50;
 	float SchwebeFrequenz = 1f;
@@ -47,13 +47,12 @@ public sealed class Pointkit : Component, Component.ITriggerListener
 	public void OnTriggerEnter( GameObject other )
 	{
 		if ( !other.Tags.Has( "player" ) ) return;
-		id++;
-		if ( id > 1 ) return;
-		Log.Info( $"Collided with {other.Name}" );
+		GameObject.Parent.Network.TakeOwnership();
 
+		if ( IsUsed ) return;
+		IsUsed = true;
 		HighscoreManager.IncreaseScore( PointAmount );
 		Sound.Play( "sounds/medikitsound.sound", WorldPosition );
-		GameObject.Parent.Network.TakeOwnership();
 		GameObject.Parent.Destroy();
 
 	}

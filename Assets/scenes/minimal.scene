@@ -518,7 +518,7 @@
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "9eb5e059-ec6a-44dd-93f8-6f4840e604b4",
-              "__enabled": true,
+              "__enabled": false,
               "Flags": 0,
               "BodyGroups": 18446744073709551615,
               "CreateAttachments": false,
@@ -568,7 +568,7 @@
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "43d982d8-5b11-48e3-b218-afb6bf28a10b",
-              "__enabled": true,
+              "__enabled": false,
               "Flags": 0,
               "BodyGroups": 18446744073709551615,
               "CreateAttachments": false,
@@ -618,7 +618,7 @@
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "0b4004b5-facb-4937-93f3-7e00d6d08d11",
-              "__enabled": true,
+              "__enabled": false,
               "Flags": 0,
               "BodyGroups": 18446744073709551615,
               "CreateAttachments": false,
@@ -668,7 +668,7 @@
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "3092429e-d66a-4f0e-bac1-53b323cf13c2",
-              "__enabled": true,
+              "__enabled": false,
               "Flags": 0,
               "BodyGroups": 18446744073709551615,
               "CreateAttachments": false,
@@ -718,7 +718,7 @@
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "efaed8f6-1e2f-40a5-8be1-f8c8681be985",
-              "__enabled": true,
+              "__enabled": false,
               "Flags": 0,
               "BodyGroups": 18446744073709551615,
               "CreateAttachments": false,
@@ -768,7 +768,7 @@
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "346d83d1-8658-47f1-849a-22cabf66da9f",
-              "__enabled": true,
+              "__enabled": false,
               "Flags": 0,
               "BodyGroups": 18446744073709551615,
               "CreateAttachments": false,
@@ -818,7 +818,7 @@
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "0a8ac20f-d759-48b4-84e6-64c051a285e5",
-              "__enabled": true,
+              "__enabled": false,
               "Flags": 0,
               "BodyGroups": 18446744073709551615,
               "CreateAttachments": false,
@@ -868,7 +868,7 @@
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "36459ad0-8c8c-405a-840d-e890f47be7d6",
-              "__enabled": true,
+              "__enabled": false,
               "Flags": 0,
               "BodyGroups": 18446744073709551615,
               "CreateAttachments": false,
